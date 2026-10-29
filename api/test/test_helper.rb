@@ -2,14 +2,28 @@ ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
 
+module GraphQLTestHelper
+  # Runs a query straight against the schema, as `user` (nil = signed out).
+  def execute(query, user: nil, variables: {}, context: {})
+    result = NovelaSchema.execute(query, variables: variables, context: { current_user: user }.merge(context))
+    result.to_h
+  end
+
+  def error_codes(result)
+    Array(result["errors"]).map { it.dig("extensions", "code") }
+  end
+
+  def assert_error_code(code, result)
+    assert_includes error_codes(result), code, "expected #{code}, got #{result.inspect}"
+  end
+end
+
 module ActiveSupport
   class TestCase
-    # Run tests in parallel with specified workers
     parallelize(workers: :number_of_processors)
-
-    # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
     fixtures :all
+    include GraphQLTestHelper
 
-    # Add more helper methods to be used by all tests here...
+    setup { Rails.cache.clear }
   end
 end
