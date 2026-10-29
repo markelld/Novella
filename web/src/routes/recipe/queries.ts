@@ -93,6 +93,19 @@ export const RecipeStaffDocument = graphql(`
         onHand
         unit
       }
+      batchLogs(limit: 8) {
+        id
+        label
+        cocktails
+        multiplier
+        note
+        createdAt
+        user {
+          id
+          name
+          initials
+        }
+      }
     }
   }
 `)

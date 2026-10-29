@@ -3,7 +3,6 @@ import { AppShell, type RouteHandle } from './components/AppShell'
 import { ManagersOnly, RequireStaff } from './components/guards'
 import BatchesPage from './routes/BatchesPage'
 import BookPage from './routes/BookPage'
-import ComingSoon from './routes/ComingSoon'
 import NotFound from './routes/NotFound'
 import RecipePage from './routes/recipe/RecipePage'
 import SignInPage from './routes/SignInPage'
@@ -39,8 +38,8 @@ export const router = createBrowserRouter([
           {
             element: <ManagersOnly />,
             children: [
-              { path: 'recipes/new', element: <ComingSoon title="New recipe" /> },
-              { path: 'recipes/:slug/edit', element: <ComingSoon title="Edit recipe" /> },
+              { path: 'recipes/new', lazy: lazyPage(() => import('./routes/recipe/RecipeEditorPage')) },
+              { path: 'recipes/:slug/edit', lazy: lazyPage(() => import('./routes/recipe/RecipeEditorPage')) },
             ],
           },
         ],

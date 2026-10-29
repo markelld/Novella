@@ -11,8 +11,8 @@ import { formatPrice, SECTION_LABEL, SECTIONS, STATUS_BADGE, STYLE_LABEL } from 
 import { formatFraction } from '../lib/units'
 
 const BookDocument = graphql(`
-  query Book($search: String) {
-    cocktails: recipes(kind: COCKTAIL, search: $search) {
+  query Book($search: String, $includeRetired: Boolean) {
+    cocktails: recipes(kind: COCKTAIL, search: $search, includeRetired: $includeRetired) {
       id
       slug
       name
@@ -45,16 +45,20 @@ const NO_FILTERS: Filters = { spirit: [], style: [], ice: [] }
 const serviceBuild = (cocktail: Cocktail) => cocktail.builds.find((b) => b.kind === 'SERVICE') ?? cocktail.builds[0]
 
 export default function BookPage() {
-  const { isManager } = useMe()
+  const { isManager, isStaff } = useMe()
   const [params, setParams] = useSearchParams()
   const search = params.get('q') ?? ''
   const section = (params.get('section') as Section | null) ?? null
+  // Staff only: retired recipes are hidden from everyone else.
+  const retired = isStaff && params.get('retired') === '1'
   const [filters, setFilters] = useState<Filters>(NO_FILTERS)
   const [filtersOpen, setFiltersOpen] = useState(false)
 
   // Keep showing the last results while the next search loads.
   const deferredSearch = useDeferredValue(search)
-  const { data, previousData, loading } = useQuery(BookDocument, { variables: { search: deferredSearch || null } })
+  const { data, previousData, loading } = useQuery(BookDocument, {
+    variables: { search: deferredSearch || null, includeRetired: retired },
+  })
   const results = data ?? previousData
 
   const setParam = (key: string, value: string | null) =>
@@ -69,7 +73,9 @@ export default function BookPage() {
     )
 
   const options = useMemo(() => filterOptions(results?.cocktails ?? []), [results])
-  const cocktails = (results?.cocktails ?? []).filter((c) => (!section || c.section === section) && matchesFilters(c, filters))
+  const cocktails = (results?.cocktails ?? []).filter(
+    (c) => (retired ? c.status === 'RETIRED' : !section || c.section === section) && matchesFilters(c, filters),
+  )
   const activeFilterCount = filters.spirit.length + filters.style.length + filters.ice.length
 
   return (
@@ -106,14 +112,23 @@ export default function BookPage() {
       </div>
 
       <ChipRow className="mb-6" role="group" aria-label="Section">
-        <Chip active={!section} onClick={() => setParam('section', null)}>
+        <Chip active={!section && !retired} onClick={() => setParams({}, { replace: true })}>
           All
         </Chip>
         {SECTIONS.map((s) => (
-          <Chip key={s} active={section === s} onClick={() => setParam('section', s)}>
+          <Chip
+            key={s}
+            active={section === s && !retired}
+            onClick={() => setParams(search ? { q: search, section: s } : { section: s }, { replace: true })}
+          >
             {SECTION_LABEL[s]}
           </Chip>
         ))}
+        {isStaff && (
+          <Chip active={retired} onClick={() => setParams(search ? { q: search, retired: '1' } : { retired: '1' }, { replace: true })}>
+            Retired
+          </Chip>
+        )}
       </ChipRow>
 
       <div className="nav:grid nav:grid-cols-[220px_1fr] nav:gap-10">

@@ -10,6 +10,8 @@ class Recipe < ApplicationRecord
   has_many :lines, through: :builds
   has_many :linking_lines, class_name: "BuildLine", foreign_key: :linked_recipe_id, dependent: :nullify, inverse_of: :linked_recipe
   has_one :inventory_item, -> { where(archived: false) }, inverse_of: :recipe
+  has_many :stocked_items, class_name: "InventoryItem", dependent: :nullify
+  has_many :batch_logs, -> { order(created_at: :desc) }, dependent: :destroy
 
   accepts_nested_attributes_for :builds, allow_destroy: true
 

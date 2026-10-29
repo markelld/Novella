@@ -102,4 +102,20 @@
   .no-print {
     display: none !important;
   }
+
+  /* Printing a bottle label prints only the label. */
+  .print-label-mode body * {
+    visibility: hidden;
+  }
+
+  .print-label-mode .print-label,
+  .print-label-mode .print-label * {
+    visibility: visible;
+  }
+
+  .print-label-mode .print-label {
+    display: block !important;
+    position: absolute;
+    inset: 0 auto auto 0;
+  }
 }

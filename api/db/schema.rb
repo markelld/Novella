@@ -10,9 +10,25 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_145422) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_29_150133) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "batch_logs", force: :cascade do |t|
+    t.bigint "recipe_id", null: false
+    t.bigint "build_id"
+    t.bigint "user_id", null: false
+    t.string "label", comment: "The build's label when it was made, kept if the build is replaced"
+    t.integer "cocktails"
+    t.decimal "multiplier", precision: 6, scale: 2
+    t.text "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["build_id"], name: "index_batch_logs_on_build_id"
+    t.index ["recipe_id", "created_at"], name: "index_batch_logs_on_recipe_id_and_created_at"
+    t.index ["recipe_id"], name: "index_batch_logs_on_recipe_id"
+    t.index ["user_id"], name: "index_batch_logs_on_user_id"
+  end
 
   create_table "build_lines", force: :cascade do |t|
     t.bigint "build_id", null: false
@@ -141,6 +157,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_145422) do
     t.check_constraint "role::text = ANY (ARRAY['bartender'::character varying, 'manager'::character varying]::text[])", name: "users_role_check"
   end
 
+  add_foreign_key "batch_logs", "builds", on_delete: :nullify
+  add_foreign_key "batch_logs", "recipes"
+  add_foreign_key "batch_logs", "users"
   add_foreign_key "build_lines", "builds"
   add_foreign_key "build_lines", "inventory_items", on_delete: :nullify
   add_foreign_key "build_lines", "recipes", column: "linked_recipe_id"

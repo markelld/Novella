@@ -69,7 +69,7 @@ export function BatchDetail({ recipe, staff }: { recipe: Recipe; staff: StaffRec
             )}
           </div>
           <LinkList title="Used in" items={recipe.usedIn} />
-          {staff && build && <StaffBatchTools recipe={recipe} build={build} />}
+          {staff && build && <StaffBatchTools recipe={recipe} build={build} staff={staff} />}
         </aside>
       </div>
     </article>
