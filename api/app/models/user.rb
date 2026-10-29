@@ -1,6 +1,7 @@
 class User < ApplicationRecord
   has_secure_password
   has_many :sessions, dependent: :destroy
+  has_many :counts, dependent: :restrict_with_error
 
   enum :role, { bartender: "bartender", manager: "manager" }, validate: true
 

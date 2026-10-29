@@ -7,6 +7,7 @@ class InventoryItem < ApplicationRecord
 
   belongs_to :recipe, optional: true
   has_many :build_lines, dependent: :nullify
+  has_many :count_entries, dependent: :destroy
 
   normalizes :name, :location, :vendor, with: ->(v) { v.strip.presence }
 
@@ -17,4 +18,14 @@ class InventoryItem < ApplicationRecord
   scope :below_par, -> { current.where("on_hand < par") }
 
   def below_par? = !archived? && on_hand < par
+
+  # Whole units to order for bottles, cases and each; litres to the half.
+  def suggested_order
+    shortfall = par - on_hand
+    return 0 if shortfall <= 0
+
+    unit_L? ? (shortfall * 2).ceil / 2.0 : shortfall.ceil
+  end
+
+  def self.locations = current.where.not(location: nil).distinct.order(:location).pluck(:location)
 end

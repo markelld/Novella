@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_144106) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_29_145422) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -49,6 +49,33 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_144106) do
     t.index ["recipe_id"], name: "index_builds_on_recipe_id"
     t.check_constraint "kind::text = ANY (ARRAY['service'::character varying, 'full'::character varying, 'draft'::character varying, 'batch'::character varying]::text[])", name: "builds_kind_check"
     t.check_constraint "style::text = ANY (ARRAY['shaken'::character varying, 'stirred'::character varying, 'built'::character varying, 'freezer_door'::character varying, 'draft'::character varying]::text[])", name: "builds_style_check"
+  end
+
+  create_table "count_entries", force: :cascade do |t|
+    t.bigint "count_id", null: false
+    t.bigint "inventory_item_id", null: false
+    t.decimal "previous", precision: 8, scale: 2, comment: "on_hand when the count started"
+    t.decimal "quantity", precision: 8, scale: 2, comment: "null until counted"
+    t.bigint "counted_by_id"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["count_id", "inventory_item_id"], name: "index_count_entries_on_count_id_and_inventory_item_id", unique: true
+    t.index ["count_id"], name: "index_count_entries_on_count_id"
+    t.index ["counted_by_id"], name: "index_count_entries_on_counted_by_id"
+    t.index ["inventory_item_id"], name: "index_count_entries_on_inventory_item_id"
+  end
+
+  create_table "counts", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "location", comment: "null = full count"
+    t.string "status", default: "open", null: false
+    t.datetime "submitted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["status"], name: "index_counts_on_status"
+    t.index ["user_id"], name: "index_counts_on_user_id"
+    t.check_constraint "status::text = ANY (ARRAY['open'::character varying, 'submitted'::character varying]::text[])", name: "counts_status_check"
   end
 
   create_table "inventory_items", force: :cascade do |t|
@@ -118,6 +145,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_144106) do
   add_foreign_key "build_lines", "inventory_items", on_delete: :nullify
   add_foreign_key "build_lines", "recipes", column: "linked_recipe_id"
   add_foreign_key "builds", "recipes"
+  add_foreign_key "count_entries", "counts"
+  add_foreign_key "count_entries", "inventory_items"
+  add_foreign_key "count_entries", "users", column: "counted_by_id"
+  add_foreign_key "counts", "users"
   add_foreign_key "inventory_items", "recipes"
   add_foreign_key "recipes", "users", column: "updated_by_id"
   add_foreign_key "sessions", "users"

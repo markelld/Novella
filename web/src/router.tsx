@@ -22,7 +22,12 @@ export const router = createBrowserRouter([
       {
         element: <RequireStaff />,
         children: [
-          { path: 'inventory', element: <ComingSoon title="Inventory" /> },
+          { path: 'inventory', lazy: lazyPage(() => import('./routes/inventory/InventoryPage')) },
+          {
+            path: 'inventory/order-sheet',
+            element: <ManagersOnly />,
+            children: [{ index: true, lazy: lazyPage(() => import('./routes/inventory/OrderSheetPage')) }],
+          },
           { path: 'count', element: <ComingSoon title="Count" /> },
           { path: 'account', lazy: lazyPage(() => import('./routes/account/AccountPage')) },
           {
