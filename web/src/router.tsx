@@ -2,14 +2,19 @@ import { createBrowserRouter } from 'react-router'
 import { AppShell } from './components/AppShell'
 import { ManagersOnly, RequireStaff } from './components/guards'
 import NotFound from './routes/NotFound'
-import { Placeholder } from './routes/Placeholder'
+import BookPage from './routes/BookPage'
+import RecipePage from './routes/recipe/RecipePage'
+
+function Placeholder({ title }: { title: string }) {
+  return <h1 className="type-display text-[44px]">{title}</h1>
+}
 
 export const router = createBrowserRouter([
   {
     element: <AppShell />,
     children: [
-      { index: true, element: <Placeholder title="The Book" /> },
-      { path: 'recipes/:slug', element: <Placeholder title="Recipe" /> },
+      { index: true, element: <BookPage /> },
+      { path: 'recipes/:slug', element: <RecipePage /> },
       { path: 'batches', element: <Placeholder title="Batches & preps" /> },
       { path: 'sign-in', element: <Placeholder title="Sign in" /> },
       {

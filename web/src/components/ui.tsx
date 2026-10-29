@@ -169,19 +169,18 @@ export function PhotoPlaceholder({ label = 'Photo', className }: { label?: strin
 /** Cells divided by 1px lines; each is an eyebrow over an 18px bold value. */
 export function MetaStrip({ items, className }: { items: { label: string; value: ReactNode }[]; className?: string }) {
   return (
-    <dl
-      className={cn(
-        'grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-px overflow-hidden rounded-[14px] border border-line bg-line',
-        className,
-      )}
-    >
-      {items.map((item) => (
-        <div key={item.label} className="bg-surface px-4 py-3">
-          <dt className="eyebrow mb-1">{item.label}</dt>
-          <dd className="text-[18px] leading-tight font-bold">{item.value ?? '—'}</dd>
-        </div>
-      ))}
-    </dl>
+    // Each cell draws its own top/left rule and the grid is pulled 1px up and
+    // left, so the outer edge stays single and empty grid tracks stay blank.
+    <div className={cn('overflow-hidden rounded-[14px] border border-line bg-surface', className)}>
+      <dl className="-mt-px -ml-px grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
+        {items.map((item) => (
+          <div key={item.label} className="border-t border-l border-line px-4 py-3">
+            <dt className="eyebrow mb-1">{item.label}</dt>
+            <dd className="text-[18px] leading-tight font-bold">{item.value ?? '—'}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   )
 }
 
