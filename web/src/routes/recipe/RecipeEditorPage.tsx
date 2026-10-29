@@ -37,13 +37,14 @@ const RecipeEditorDocument = graphql(`
       baseSpirit
       description
       priceCents
-      volumeOz
+      onMenu
       shelfLife
       builds {
         id
         kind
         label
         yieldCount
+        volumeOz
         style
         glass
         ice
@@ -130,6 +131,7 @@ type BuildDraft = {
   kind: BuildKind
   label: string
   yieldCount: string
+  volumeOz: string
   style: BuildStyle | ''
   glass: string
   ice: string
@@ -147,7 +149,7 @@ type Draft = {
   baseSpirit: string
   description: string
   price: string
-  volumeOz: string
+  onMenu: boolean
   shelfLife: string
   builds: BuildDraft[]
 }
@@ -160,6 +162,7 @@ const emptyBuild = (kind: BuildKind): BuildDraft => ({
   kind,
   label: '',
   yieldCount: '',
+  volumeOz: '',
   style: '',
   glass: '',
   ice: '',
@@ -173,7 +176,7 @@ function toDraft(recipe: NonNullable<RecipeEditorQuery['recipe']> | null): Draft
   if (!recipe) {
     return {
       name: '', slug: '', kind: 'COCKTAIL', section: 'ROTATING', status: 'IN_DEVELOPMENT', baseSpirit: '', description: '',
-      price: '', volumeOz: '', shelfLife: '', builds: [emptyBuild('SERVICE'), emptyBuild('FULL')],
+      price: '', onMenu: false, shelfLife: '', builds: [emptyBuild('SERVICE'), emptyBuild('FULL')],
     }
   }
   return {
@@ -185,13 +188,14 @@ function toDraft(recipe: NonNullable<RecipeEditorQuery['recipe']> | null): Draft
     baseSpirit: str(recipe.baseSpirit),
     description: str(recipe.description),
     price: recipe.priceCents == null ? '' : (recipe.priceCents / 100).toFixed(2),
-    volumeOz: str(recipe.volumeOz),
+    onMenu: recipe.onMenu,
     shelfLife: str(recipe.shelfLife),
     builds: recipe.builds.map((b) => ({
       key: b.id,
       kind: b.kind,
       label: str(b.label),
       yieldCount: str(b.yieldCount),
+      volumeOz: str(b.volumeOz),
       style: b.style ?? '',
       glass: str(b.glass),
       ice: str(b.ice),
@@ -224,12 +228,13 @@ function toInput(draft: Draft): RecipeInput {
     baseSpirit: text(draft.baseSpirit),
     description: text(draft.description),
     priceCents: draft.price.trim() === '' ? null : Math.round(Number(draft.price) * 100),
-    volumeOz: num(draft.volumeOz),
+    onMenu: draft.kind === 'COCKTAIL' && draft.onMenu,
     shelfLife: text(draft.shelfLife),
     builds: draft.builds.map((b) => ({
       kind: b.kind,
       label: text(b.label),
       yieldCount: num(b.yieldCount),
+      volumeOz: b.kind === 'BATCH' ? null : num(b.volumeOz),
       style: b.style || null,
       glass: text(b.glass),
       ice: text(b.ice),
@@ -352,7 +357,7 @@ function RecipeForm({ recipe, options }: { recipe: NonNullable<RecipeEditorQuery
           {draft.kind === 'COCKTAIL' ? (
             <>
               <Input label="Price ($)" type="number" inputMode="decimal" min={0} step={0.5} value={draft.price} onChange={(e) => set('price', e.target.value)} />
-              <Input label="Volume (oz)" type="number" inputMode="decimal" min={0} step={0.25} value={draft.volumeOz} onChange={(e) => set('volumeOz', e.target.value)} />
+              <Checkbox className="self-end pb-3" label="On the menu now" checked={draft.onMenu} onChange={(e) => set('onMenu', e.target.checked)} />
             </>
           ) : (
             <Input label="Shelf life" value={draft.shelfLife} onChange={(e) => set('shelfLife', e.target.value)} placeholder="2 weeks" />
@@ -404,6 +409,9 @@ function RecipeForm({ recipe, options }: { recipe: NonNullable<RecipeEditorQuery
                 )}
                 <Input label="Ice" value={build.ice} onChange={(e) => setBuild(buildIndex, { ice: e.target.value })} />
                 <Input label="Garnish" value={build.garnish} onChange={(e) => setBuild(buildIndex, { garnish: e.target.value })} />
+                {build.kind !== 'BATCH' && (
+                  <Input label="Volume (oz)" type="number" inputMode="decimal" min={0} step={0.25} value={build.volumeOz} onChange={(e) => setBuild(buildIndex, { volumeOz: e.target.value })} />
+                )}
               </div>
 
               <fieldset className="flex flex-col gap-2">

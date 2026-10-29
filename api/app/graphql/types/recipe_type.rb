@@ -9,9 +9,11 @@ module Types
     field :base_spirit, String
     field :description, String, description: "The menu line."
     field :price_cents, Integer
-    field :volume_oz, Float
+    field :on_menu, Boolean, null: false, description: "On the printed menu right now."
     field :shelf_life, String
     field :builds, [ Types::BuildType ], null: false
+    field :default_build, Types::BuildType,
+      description: "The build to show by default: the service build if there is one, otherwise the first build."
     field :used_in, [ Types::RecipeType ], null: false, description: "Recipes whose lines pour from this one."
     field :linked_recipes, [ Types::RecipeType ], null: false, description: "Batches & preps this recipe's lines pour from."
 
@@ -25,8 +27,11 @@ module Types
     field :updated_at, GraphQL::Types::ISO8601DateTime, null: false, access: :staff
     field :updated_by, Types::UserType, access: :staff
 
-    def volume_oz = object.volume_oz&.to_f&.round(2)
     def builds = dataload_association(:builds)
+    def default_build
+      dataload_association(:builds)
+      object.default_build
+    end
     def used_in = dataload(Sources::RecipeLinks, :used_in, current_user.present?, object.id)
     def linked_recipes = dataload(Sources::RecipeLinks, :linked, current_user.present?, object.id)
     def inventory_items = dataload(Sources::PullsFromInventory, object.id)

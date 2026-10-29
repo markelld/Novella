@@ -1,7 +1,7 @@
 require "test_helper"
 
 class StaffToolsTest < ActiveSupport::TestCase
-  setup { MenuSeed.load(io: StringIO.new) }
+  setup { load_sample_menu }
 
   LOG = <<~GQL
     mutation($buildId: ID!, $cocktails: Int) {

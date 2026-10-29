@@ -21,13 +21,13 @@ const BookDocument = graphql(`
       baseSpirit
       description
       priceCents
-      volumeOz
-      builds {
+      onMenu
+      defaultBuild {
         id
-        kind
         style
         glass
         ice
+        volumeOz
       }
     }
     batches: recipes(kind: BATCH) {
@@ -42,7 +42,6 @@ type Cocktail = BookQuery['cocktails'][number]
 type Filters = { spirit: string[]; style: BuildStyle[]; ice: string[] }
 const NO_FILTERS: Filters = { spirit: [], style: [], ice: [] }
 
-const serviceBuild = (cocktail: Cocktail) => cocktail.builds.find((b) => b.kind === 'SERVICE') ?? cocktail.builds[0]
 
 export default function BookPage() {
   const { isManager, isStaff } = useMe()
@@ -194,24 +193,27 @@ export default function BookPage() {
 }
 
 function CocktailCard({ cocktail }: { cocktail: Cocktail }) {
-  const build = serviceBuild(cocktail)
+  const build = cocktail.defaultBuild
   const badge = STATUS_BADGE[cocktail.status]
   const price = formatPrice(cocktail.priceCents)
-  const pour = [cocktail.volumeOz != null && `~${formatFraction(cocktail.volumeOz)} oz`, build?.glass].filter(Boolean).join(' · ')
+  const pour = [build?.volumeOz != null && `~${formatFraction(build.volumeOz)} oz`, build?.glass].filter(Boolean).join(' · ')
 
   return (
     <Link to={`/recipes/${cocktail.slug}`} className="group block h-full">
       <Card className="flex h-full flex-col transition-colors group-hover:bg-surface-2">
         <div className="mb-3 flex items-start justify-between gap-3">
           <Eyebrow className="min-w-0 truncate">{cocktail.baseSpirit ?? '—'}</Eyebrow>
-          {badge ? (
-            <Badge tone={badge.tone}>{badge.label}</Badge>
-          ) : (
-            cocktail.section && <Badge>{SECTION_LABEL[cocktail.section]}</Badge>
-          )}
+          <div className="flex shrink-0 gap-1.5">
+            {cocktail.onMenu && <Badge>On the menu</Badge>}
+            {badge ? (
+              <Badge tone={badge.tone}>{badge.label}</Badge>
+            ) : (
+              cocktail.section && <Badge>{SECTION_LABEL[cocktail.section]}</Badge>
+            )}
+          </div>
         </div>
         <h3 className="type-display mb-2 text-[26px]">{cocktail.name}</h3>
-        {cocktail.description && <p className="mb-4 text-muted italic">{cocktail.description}</p>}
+        {cocktail.description && <p className="mb-4 whitespace-pre-line text-muted italic">{cocktail.description}</p>}
         {(price || pour) && (
           <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-3 text-sm">
             <span className="font-bold">{price}</span>
@@ -231,13 +233,13 @@ function filterOptions(cocktails: Cocktail[]): FilterOptions {
   const unique = <T,>(values: (T | null | undefined)[]) => [...new Set(values.filter((v): v is T => v != null))].sort()
   return {
     spirit: unique(cocktails.map((c) => c.baseSpirit)),
-    style: unique(cocktails.map((c) => serviceBuild(c)?.style)),
-    ice: unique(cocktails.map((c) => serviceBuild(c)?.ice)),
+    style: unique(cocktails.map((c) => c.defaultBuild?.style)),
+    ice: unique(cocktails.map((c) => c.defaultBuild?.ice)),
   }
 }
 
 function matchesFilters(cocktail: Cocktail, filters: Filters) {
-  const build = serviceBuild(cocktail)
+  const build = cocktail.defaultBuild
   return (
     (filters.spirit.length === 0 || filters.spirit.includes(cocktail.baseSpirit ?? '')) &&
     (filters.style.length === 0 || (!!build?.style && filters.style.includes(build.style))) &&

@@ -43,23 +43,33 @@ Created by the seed in development only. Password for both: `novela-dev`.
 
 ## Updating the menu
 
-The seed reads `api/db/seeds/menu.json`, which is converted from `docs/build-sheet.md`. Until the build sheet is ready, it holds **sample data**: every sample recipe's slug starts with `sample-`, and every sample inventory item's name starts with `Sample `.
+`docs/build-sheet.md` is the bar's recipe doc and the source of truth. The seed reads `api/db/seeds/menu.json`, which is generated from it.
 
 When the doc changes:
 
-1. Update `api/db/seeds/menu.json` to match (one recipe per drink, with its service/full/draft or batch builds).
-2. Re-seed:
+1. Replace `docs/build-sheet.md` (Google Docs: File → Download → Markdown).
+2. Convert and re-seed:
 
    ```bash
-   cd api && bin/rails db:seed
+   cd api
+   bin/rails menu:convert   # rewrites db/seeds/menu.json, lists anything it couldn't place
+   bin/rails db:seed
    ```
+
+The converter (`api/lib/build_sheet.rb`) keeps amounts and wording exactly as written. A few things the doc leaves implicit are listed in tables at the top of that file: which batch a service line like "Batch" pours from, which bottle a line means when the wording differs, base spirits, and how the "Batching for service" blocks group into recipes. A new batch block or drink section has to be added there.
+
+A Rails test fails if `menu.json` is out of date with the doc.
 
 Re-seeding is safe to repeat:
 
 - Recipes are matched by slug, and their builds are replaced.
 - Inventory items are matched by name and only ever created. A manager's par, on hand, location and vendor are never overwritten.
-- Sample recipes and items that are no longer in the file are removed.
+- Recipes and items from the old sample data (`sample-` slugs, `Sample ` names) are removed.
 - At the end, the seed lists any recipe line it couldn't match to an inventory item by name, so you can fix the names.
+
+### Which build is shown
+
+A cocktail's **service** build is the default everywhere: the Book card, the meta strip (glass, ice, garnish, style), the pour volume and the printed spec card. The recipe page always opens on Service, with Draft and "Full build (from scratch)" one tap away. The API decides this as `Recipe.defaultBuild` (the service build if there is one, otherwise the first build), and the web app uses it rather than picking builds itself. Call classics show their only build; batches and preps open on their first size. Search still matches ingredients in every build.
 
 ## After changing the GraphQL schema
 

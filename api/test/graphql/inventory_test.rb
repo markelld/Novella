@@ -2,7 +2,7 @@ require "test_helper"
 
 class InventoryTest < ActiveSupport::TestCase
   setup do
-    MenuSeed.load(io: StringIO.new)
+    load_sample_menu
     @gin = InventoryItem.find_by!(name: "Sample Gin")
     @gin.update!(par: 4, on_hand: 1.5, vendor: "Southern")
     InventoryItem.find_by!(name: "Sample Campari").update!(par: 2, on_hand: 0, vendor: "Southern")

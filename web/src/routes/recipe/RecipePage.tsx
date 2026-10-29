@@ -19,8 +19,9 @@ export default function RecipePage() {
 
   const staffRecipe = isStaff ? (staff.data?.recipe ?? null) : null
   return recipe.kind === 'COCKTAIL' ? (
-    <CocktailDetail recipe={recipe} staff={staffRecipe} />
+    // Keyed so moving to another recipe starts over on its default build.
+    <CocktailDetail key={recipe.id} recipe={recipe} staff={staffRecipe} />
   ) : (
-    <BatchDetail recipe={recipe} staff={staffRecipe} />
+    <BatchDetail key={recipe.id} recipe={recipe} staff={staffRecipe} />
   )
 }

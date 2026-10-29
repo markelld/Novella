@@ -2,14 +2,24 @@ require "test_helper"
 
 class MenuSeedTest < ActiveSupport::TestCase
   def seed(data = nil)
-    data ? MenuSeed.new(data, io: StringIO.new).load : MenuSeed.load(io: StringIO.new)
+    data ? MenuSeed.new(data, io: StringIO.new).load : load_sample_menu
   end
+
+  def counts = [ Recipe.count, Build.count, BuildLine.count, InventoryItem.count ]
 
   test "seeding twice doesn't duplicate anything" do
     seed
-    counts = [ Recipe.count, Build.count, BuildLine.count, InventoryItem.count ]
+    before = counts
     seed
-    assert_equal counts, [ Recipe.count, Build.count, BuildLine.count, InventoryItem.count ]
+    assert_equal before, counts
+  end
+
+  test "the real menu seeds twice without duplicating anything" do
+    MenuSeed.load(io: StringIO.new)
+    before = counts
+    MenuSeed.load(io: StringIO.new)
+    assert_equal before, counts
+    assert_operator Recipe.count, :>, 40
   end
 
   test "re-seeding keeps managers' par, on hand, location and vendor" do
@@ -33,6 +43,17 @@ class MenuSeedTest < ActiveSupport::TestCase
     line = Recipe.find_by!(slug: "sample-negroni-batch").builds.first.lines.first
     assert_equal "Sample Gin", line.inventory_item.name
     assert_equal "sample-negroni-dilution-mix", Recipe.find_by!(slug: "sample-negroni-batch").builds.first.lines.last.linked_recipe.slug
+  end
+
+  test "a line's item names the bottle when the doc's wording differs" do
+    seed(
+      "recipes" => [ { "slug" => "x", "name" => "X", "kind" => "cocktail", "builds" => [
+        { "kind" => "service", "lines" => [ { "quantity" => 3, "unit" => "drops", "ingredient" => "Saline", "item" => "Saline Solution" } ] }
+      ] } ],
+      "inventory" => [ { "name" => "Saline Solution", "category" => "preps" } ]
+    )
+    assert_equal "Saline Solution", BuildLine.sole.inventory_item.name
+    assert_equal "Saline", BuildLine.sole.ingredient
   end
 
   test "sample data is removed once the file no longer has it" do

@@ -25,6 +25,12 @@ class Recipe < ApplicationRecord
 
   scope :ordered, -> { order(:position, :name) }
 
+  # What the Book shows by default: a cocktail's service build, otherwise its
+  # first (call classics have only one; batches and preps show their first size).
+  def default_build
+    builds.find(&:kind_service?) || builds.first
+  end
+
   def self.visible_to(user, include_retired: false)
     include_retired && user ? all : where.not(status: "retired")
   end

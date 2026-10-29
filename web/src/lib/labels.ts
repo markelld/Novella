@@ -32,6 +32,13 @@ export const BUILD_KIND_LABEL: Record<BuildKind, string> = {
   BATCH: 'Batch',
 }
 
+/** The recipe page's build toggle, in this order: Service · Draft · Full. */
+export const COCKTAIL_BUILD_ORDER: BuildKind[] = ['SERVICE', 'DRAFT', 'FULL']
+export const BUILD_TOGGLE_LABEL: Record<BuildKind, string> = {
+  ...BUILD_KIND_LABEL,
+  FULL: 'Full build (from scratch)',
+}
+
 export const BUILD_HINT: Record<BuildKind, string> = {
   SERVICE: 'How it goes out on shift.',
   FULL: 'The complete build from scratch, for training or when the batch runs out.',

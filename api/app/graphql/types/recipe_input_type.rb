@@ -10,7 +10,7 @@ module Types
     argument :base_spirit, String, required: false
     argument :description, String, required: false
     argument :price_cents, Integer, required: false
-    argument :volume_oz, Float, required: false
+    argument :on_menu, Boolean, required: false, default_value: false
     argument :shelf_life, String, required: false
     argument :builds, [ Types::BuildInputType ], required: false, default_value: [],
       description: "Replaces every build on update."

@@ -15,13 +15,17 @@ export const RecipeDocument = graphql(`
       baseSpirit
       description
       priceCents
-      volumeOz
+      onMenu
       shelfLife
+      defaultBuild {
+        id
+      }
       builds {
         id
         kind
         label
         yieldCount
+        volumeOz
         style
         glass
         ice

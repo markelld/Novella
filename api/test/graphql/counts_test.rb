@@ -18,7 +18,7 @@ class CountsTest < ActiveSupport::TestCase
   SUBMIT = "mutation($countId: ID!) { submitCount(countId: $countId) { count { status submittedAt } errors { message } } }"
 
   setup do
-    MenuSeed.load(io: StringIO.new)
+    load_sample_menu
     InventoryItem.find_by!(name: "Sample Campari").update!(on_hand: 2)
     InventoryItem.find_by!(name: "Sample Whisky").update!(on_hand: 3)
   end

@@ -33,6 +33,11 @@ type Build {
   style: BuildStyle
 
   """
+  Approximate pour for one drink.
+  """
+  volumeOz: Float
+
+  """
   Cocktails per batch.
   """
   yieldCount: Int
@@ -48,6 +53,7 @@ input BuildInput {
   lines: [BuildLineInput!] = []
   notes: String
   style: BuildStyle
+  volumeOz: Float
   yieldCount: Int
 }
 
@@ -351,6 +357,11 @@ type Recipe {
   builds: [Build!]!
 
   """
+  The build to show by default: the service build if there is one, otherwise the first build.
+  """
+  defaultBuild: Build
+
+  """
   The menu line.
   """
   description: String
@@ -372,6 +383,11 @@ type Recipe {
   """
   linkedRecipes: [Recipe!]!
   name: String!
+
+  """
+  On the printed menu right now.
+  """
+  onMenu: Boolean!
   priceCents: Int
   section: Section
   shelfLife: String
@@ -384,7 +400,6 @@ type Recipe {
   Recipes whose lines pour from this one.
   """
   usedIn: [Recipe!]!
-  volumeOz: Float
 }
 
 input RecipeInput {
@@ -397,6 +412,7 @@ input RecipeInput {
   description: String
   kind: RecipeKind!
   name: String!
+  onMenu: Boolean = false
   priceCents: Int
   section: Section
   shelfLife: String
@@ -406,7 +422,6 @@ input RecipeInput {
   """
   slug: String
   status: RecipeStatus = ACTIVE
-  volumeOz: Float
 }
 
 enum RecipeKind {

@@ -2,7 +2,7 @@ require "test_helper"
 
 class RecipesTest < ActiveSupport::TestCase
   setup do
-    MenuSeed.load(io: StringIO.new)
+    load_sample_menu
     Recipe.find_by!(slug: "sample-old-fashioned").update!(status: "retired")
   end
 
@@ -85,5 +85,29 @@ class RecipesTest < ActiveSupport::TestCase
   test "staff see a batch's stocked item" do
     result = execute('{ recipe(slug: "sample-negroni-batch") { inventoryItem { name category } } }', user: users(:bartender))
     assert_equal({ "name" => "Sample Negroni Batch", "category" => "BATCHES" }, result.dig("data", "recipe", "inventoryItem"))
+  end
+end
+
+class DefaultBuildTest < ActiveSupport::TestCase
+  setup { MenuSeed.load(io: StringIO.new) }
+
+  def default_build(slug)
+    execute(%({ recipe(slug: "#{slug}") { defaultBuild { kind label volumeOz lines { quantity unit ingredient } } } })).dig("data", "recipe", "defaultBuild")
+  end
+
+  test "Negroni's default build is the service build: 3.5 oz Batch + 2 drops saline" do
+    build = default_build("negroni")
+    assert_equal "SERVICE", build["kind"]
+    assert_equal [ [ 3.5, "OZ", "Batch" ], [ 2.0, "DROPS", "Saline Solution" ] ], build["lines"].map { it.values_at("quantity", "unit", "ingredient") }
+  end
+
+  test "the service build's volume is the one shown" do
+    assert_equal 6.0, default_build("espresso-martini")["volumeOz"]
+  end
+
+  test "call classics and batches default to their first build" do
+    assert_equal "FULL", default_build("sazerac")["kind"]
+    assert_equal "Full batch", default_build("negroni-batch")["label"]
+    assert_nil default_build("manhattan")
   end
 end

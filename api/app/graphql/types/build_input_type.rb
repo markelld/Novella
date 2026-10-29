@@ -5,6 +5,7 @@ module Types
     argument :kind, Types::BuildKindEnum
     argument :label, String, required: false
     argument :yield_count, Integer, required: false
+    argument :volume_oz, Float, required: false
     argument :style, Types::BuildStyleEnum, required: false
     argument :glass, String, required: false
     argument :ice, String, required: false

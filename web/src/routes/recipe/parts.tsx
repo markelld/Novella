@@ -32,7 +32,7 @@ export function RecipeHeader({ eyebrow, name, description }: { eyebrow: ReactNod
     <header className="mb-8">
       <Eyebrow className="mb-3">{eyebrow}</Eyebrow>
       <h1 className="type-display text-[52px] break-words nav:text-[88px]">{name}</h1>
-      {description && <p className="mt-4 max-w-2xl text-[18px] text-muted italic">{description}</p>}
+      {description && <p className="mt-4 max-w-2xl text-[18px] whitespace-pre-line text-muted italic">{description}</p>}
     </header>
   )
 }

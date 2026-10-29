@@ -1,0 +1,306 @@
+{
+  "_note": "Placeholder menu for tests (slugs start with sample-). The real menu is db/seeds/menu.json.",
+  "recipes": [
+    {
+      "slug": "sample-negroni",
+      "name": "Sample Negroni",
+      "kind": "cocktail",
+      "section": "classics",
+      "status": "active",
+      "base_spirit": "Gin or Mezcal",
+      "description": "Sample — replace from build sheet.",
+      "price_cents": 1600,
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "style": "freezer_door",
+          "glass": "Rocks",
+          "ice": "Large cube",
+          "garnish": "Orange peel",
+          "instructions": "Pour the batch over a large cube. Express the orange peel and drop it in.",
+          "lines": [
+            {
+              "quantity": 3.5,
+              "unit": "oz",
+              "ingredient": "Negroni Batch",
+              "linked_recipe": "sample-negroni-batch"
+            }
+          ],
+          "volume_oz": 3.5
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "style": "stirred",
+          "glass": "Rocks",
+          "ice": "Large cube",
+          "garnish": "Orange peel",
+          "instructions": "Combine in a mixing glass with ice. Stir 20 seconds. Strain over a large cube. Express the orange peel and drop it in.",
+          "notes": "Sample note: swap the gin for mezcal on request.",
+          "lines": [
+            {
+              "quantity": 1,
+              "heavy": true,
+              "unit": "oz",
+              "ingredient": "Sample Gin"
+            },
+            {
+              "quantity": 1,
+              "unit": "oz",
+              "ingredient": "Sample Campari"
+            },
+            {
+              "quantity": 1,
+              "unit": "oz",
+              "ingredient": "Sample Sweet Vermouth"
+            },
+            {
+              "quantity": 2,
+              "unit": "dash",
+              "ingredient": "Saline solution"
+            }
+          ],
+          "volume_oz": 3.5
+        }
+      ]
+    },
+    {
+      "slug": "sample-highball",
+      "name": "Sample Highball",
+      "kind": "cocktail",
+      "section": "carbonated",
+      "status": "active",
+      "base_spirit": "Whisky",
+      "description": "Sample — replace from build sheet.",
+      "price_cents": 1400,
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "style": "draft",
+          "glass": "Collins",
+          "ice": "Spear",
+          "garnish": "Lemon twist",
+          "instructions": "Pour from draft into a chilled Collins over a spear. Twist lemon over the top.",
+          "lines": [
+            {
+              "quantity": 6,
+              "unit": "oz",
+              "ingredient": "Mix from draft"
+            }
+          ],
+          "volume_oz": 6
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "style": "built",
+          "glass": "Collins",
+          "ice": "Spear",
+          "garnish": "Lemon twist",
+          "instructions": "Build whisky and lemon over a spear. Top with soda. Stir once.",
+          "lines": [
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Sample Whisky"
+            },
+            {
+              "quantity": 0.25,
+              "unit": "oz",
+              "ingredient": "Lemon juice"
+            },
+            {
+              "quantity": 4,
+              "unit": "oz",
+              "ingredient": "Sample Soda",
+              "note": "top"
+            }
+          ],
+          "volume_oz": 6
+        },
+        {
+          "kind": "draft",
+          "label": "Draft",
+          "style": "draft",
+          "yield_count": 80,
+          "instructions": "Combine in a clean keg. Carbonate at 40 psi overnight.",
+          "lines": [
+            {
+              "quantity": 3.5,
+              "unit": "L",
+              "ingredient": "Sample Whisky"
+            },
+            {
+              "quantity": 0.6,
+              "unit": "L",
+              "ingredient": "Lemon juice",
+              "note": "fine-strained"
+            },
+            {
+              "quantity": 10,
+              "unit": "L",
+              "ingredient": "Filtered water"
+            }
+          ],
+          "volume_oz": 6
+        }
+      ]
+    },
+    {
+      "slug": "sample-old-fashioned",
+      "name": "Sample Old Fashioned",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "base_spirit": "Bourbon or Rye",
+      "description": "Sample — replace from build sheet.",
+      "builds": []
+    },
+    {
+      "slug": "sample-negroni-batch",
+      "name": "Sample Negroni Batch",
+      "kind": "batch",
+      "status": "active",
+      "base_spirit": "Gin",
+      "description": "Sample — replace from build sheet.",
+      "shelf_life": "2 weeks",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Full batch",
+          "yield_count": 67,
+          "style": "freezer_door",
+          "instructions": "Combine everything in a clean container. Stir to mix. Funnel into bottles, label and date. Store in the freezer door.",
+          "lines": [
+            {
+              "quantity": 1750,
+              "unit": "ml",
+              "ingredient": "Sample Gin"
+            },
+            {
+              "quantity": 1750,
+              "unit": "ml",
+              "ingredient": "Sample Campari"
+            },
+            {
+              "quantity": 1750,
+              "unit": "ml",
+              "ingredient": "Sample Sweet Vermouth"
+            },
+            {
+              "quantity": 1.65,
+              "unit": "L",
+              "ingredient": "Negroni Dilution Mix",
+              "linked_recipe": "sample-negroni-dilution-mix"
+            }
+          ]
+        },
+        {
+          "kind": "batch",
+          "label": "1 L bottle",
+          "yield_count": 9,
+          "style": "freezer_door",
+          "instructions": "Combine in a 1 L bottle. Cap, invert to mix, label and date.",
+          "lines": [
+            {
+              "quantity": 250,
+              "unit": "ml",
+              "ingredient": "Sample Gin"
+            },
+            {
+              "quantity": 250,
+              "unit": "ml",
+              "ingredient": "Sample Campari"
+            },
+            {
+              "quantity": 250,
+              "unit": "ml",
+              "ingredient": "Sample Sweet Vermouth"
+            },
+            {
+              "quantity": 235,
+              "unit": "ml",
+              "ingredient": "Negroni Dilution Mix",
+              "linked_recipe": "sample-negroni-dilution-mix"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sample-negroni-dilution-mix",
+      "name": "Sample Negroni Dilution Mix",
+      "kind": "prep",
+      "status": "active",
+      "description": "Sample — replace from build sheet.",
+      "shelf_life": "1 week",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Full batch",
+          "instructions": "Combine in a clean container. Stir to dissolve. Label and date.",
+          "lines": [
+            {
+              "quantity": 2,
+              "unit": "L",
+              "ingredient": "Filtered water"
+            },
+            {
+              "quantity": 20,
+              "unit": "drops",
+              "ingredient": "Saline solution"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "name": "Sample Gin",
+      "category": "spirits",
+      "unit": "btl",
+      "location": "Well"
+    },
+    {
+      "name": "Sample Whisky",
+      "category": "spirits",
+      "unit": "btl",
+      "location": "Back bar"
+    },
+    {
+      "name": "Sample Campari",
+      "category": "liqueurs",
+      "unit": "btl",
+      "location": "Back bar"
+    },
+    {
+      "name": "Sample Sweet Vermouth",
+      "category": "liqueurs",
+      "unit": "btl",
+      "location": "Walk-in"
+    },
+    {
+      "name": "Sample Soda",
+      "category": "wine_beer",
+      "unit": "case",
+      "location": "Walk-in"
+    },
+    {
+      "name": "Sample Negroni Batch",
+      "category": "batches",
+      "unit": "L",
+      "location": "Freezer",
+      "recipe": "sample-negroni-batch"
+    },
+    {
+      "name": "Sample Negroni Dilution Mix",
+      "category": "preps",
+      "unit": "L",
+      "location": "Walk-in",
+      "recipe": "sample-negroni-dilution-mix"
+    }
+  ]
+}

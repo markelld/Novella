@@ -1,172 +1,2418 @@
 {
-  "_note": "SAMPLE DATA. Placeholder recipes until docs/build-sheet.md is ready. Every sample slug starts with sample- and is removed on the first re-seed without it.",
+  "_note": "Generated from docs/build-sheet.md by `bin/rails menu:convert`. Edit the doc (or lib/build_sheet.rb), not this file.",
   "recipes": [
     {
-      "slug": "sample-negroni",
-      "name": "Sample Negroni",
+      "slug": "paw-paw-verdita",
+      "name": "Paw Paw Verdita",
       "kind": "cocktail",
-      "section": "classics",
+      "section": "rotating",
       "status": "active",
-      "base_spirit": "Gin or Mezcal",
-      "description": "Sample — replace from build sheet.",
-      "price_cents": 1600,
-      "volume_oz": 3.5,
+      "on_menu": true,
+      "base_spirit": "Tequila",
+      "description": "Cazadores Tequila Blanco, Pineapple Verdita, Apologue Paw Paw Liqueur, Lime, Mint",
+      "price_cents": 1500,
       "builds": [
         {
           "kind": "service",
           "label": "Service",
-          "style": "freezer_door",
-          "glass": "Rocks",
-          "ice": "Large cube",
-          "garnish": "Orange peel",
-          "instructions": "Pour the batch over a large cube. Express the orange peel and drop it in.",
+          "glass": "Collins",
+          "ice": "Spear",
+          "garnish": "Mint Sprig",
+          "style": "shaken",
+          "instructions": "Add 1 oz of soda to bottom of collins. Add other ingredients to the shaker. Shake well for 5 seconds. Strain into collins glass over ice spear. Garnish.",
           "lines": [
-            { "quantity": 3.5, "unit": "oz", "ingredient": "Negroni Batch", "linked_recipe": "sample-negroni-batch" }
-          ]
+            {
+              "quantity": 2,
+              "unit": "oz",
+              "ingredient": "Spirit Batch",
+              "linked_recipe": "paw-paw-verdita-spirit-batch"
+            },
+            {
+              "quantity": 1.5,
+              "heavy": true,
+              "unit": "oz",
+              "ingredient": "Verdita Batch",
+              "linked_recipe": "verdita-batch"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Lime Juice"
+            },
+            {
+              "quantity": 1,
+              "unit": "oz",
+              "ingredient": "Soda",
+              "note": "in bottom of glass",
+              "item": "Soda Water"
+            }
+          ],
+          "volume_oz": 6.0
         },
         {
           "kind": "full",
           "label": "Full build",
-          "style": "stirred",
-          "glass": "Rocks",
-          "ice": "Large cube",
-          "garnish": "Orange peel",
-          "instructions": "Combine in a mixing glass with ice. Stir 20 seconds. Strain over a large cube. Express the orange peel and drop it in.",
-          "notes": "Sample note: swap the gin for mezcal on request.",
+          "volume_oz": 6.0,
+          "glass": "Round bottom Collins",
+          "ice": "Spear",
+          "garnish": "Mint Sprig",
+          "style": "shaken",
+          "instructions": "Add 1 oz of soda to bottom of collins. Add other ingredients to the shaker. Shake well for 5 seconds. Strain into collins glass over ice spear. Garnish.",
           "lines": [
-            { "quantity": 1, "heavy": true, "unit": "oz", "ingredient": "Sample Gin" },
-            { "quantity": 1, "unit": "oz", "ingredient": "Sample Campari" },
-            { "quantity": 1, "unit": "oz", "ingredient": "Sample Sweet Vermouth" },
-            { "quantity": 2, "unit": "dash", "ingredient": "Saline solution" }
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Blanco Tequila",
+              "item": "Cazadores Blanco Tequila"
+            },
+            {
+              "quantity": 1,
+              "heavy": true,
+              "unit": "oz",
+              "ingredient": "Verdita"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Apologue Paw Paw Liqueur"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Simple Syrup"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Lime Juice"
+            }
           ]
         }
       ]
     },
     {
-      "slug": "sample-highball",
-      "name": "Sample Highball",
+      "slug": "white-guava-tom-kha",
+      "name": "White Guava Tom Kha",
       "kind": "cocktail",
-      "section": "carbonated",
+      "section": "rotating",
       "status": "active",
-      "base_spirit": "Whisky",
-      "description": "Sample — replace from build sheet.",
-      "price_cents": 1400,
-      "volume_oz": 6,
+      "on_menu": true,
+      "base_spirit": "Mezcal",
+      "description": "Yola Mezcal, Coconut Milk, White Guava, Lemongrass, Galangal, Kaffir Lime Leaf, Thai Basil",
+      "price_cents": 1500,
       "builds": [
         {
           "kind": "service",
           "label": "Service",
-          "style": "draft",
-          "glass": "Collins",
-          "ice": "Spear",
-          "garnish": "Lemon twist",
-          "instructions": "Pour from draft into a chilled Collins over a spear. Twist lemon over the top.",
+          "glass": "Bodega Rocks",
+          "ice": "XL Cube",
+          "garnish": "Thai Basil Leaf on top of cube",
+          "style": "shaken",
+          "instructions": "Add ingredients to the shaker. Shake well for 6 seconds. Strain into bodega rocks glass over large rock. Smack Thai Basil Leaf and place on top of large rock.",
           "lines": [
-            { "quantity": 6, "unit": "oz", "ingredient": "Mix from draft" }
+            {
+              "quantity": 2,
+              "unit": "oz",
+              "ingredient": "Yola Mezcal"
+            },
+            {
+              "quantity": 2.25,
+              "unit": "oz",
+              "ingredient": "Tom Kha Batch",
+              "linked_recipe": "tom-kha-batch"
+            },
+            {
+              "quantity": 0.25,
+              "unit": "oz",
+              "ingredient": "Lime Juice"
+            },
+            {
+              "quantity": 3,
+              "unit": "drops",
+              "ingredient": "Saline",
+              "item": "Saline Solution"
+            }
+          ],
+          "volume_oz": 6.0
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "volume_oz": 6.0,
+          "glass": "Bodega rocks",
+          "ice": "Large cube",
+          "garnish": "Thai Basil Leaf",
+          "style": "shaken",
+          "instructions": "Add ingredients to the shaker. Shake well for 6 seconds. Strain into bodega rocks glass over large rock. Garnish.",
+          "lines": [
+            {
+              "quantity": 2,
+              "unit": "oz",
+              "ingredient": "Yola Mezcal"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Tom Kha Base"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "White Guava Syrup"
+            },
+            {
+              "quantity": 0.25,
+              "unit": "oz",
+              "ingredient": "Lime Juice"
+            },
+            {
+              "quantity": 3,
+              "unit": "drops",
+              "ingredient": "Saline",
+              "item": "Saline Solution"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cara-cara",
+      "name": "Cara Cara",
+      "kind": "cocktail",
+      "section": "rotating",
+      "status": "active",
+      "on_menu": false,
+      "base_spirit": "Vodka / Pisco",
+      "description": "Vodka, Pisco, Purple Corn, Cara Cara Orange, Lemon, Morita Chile",
+      "price_cents": 1500,
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "glass": "Big Collins Glass",
+          "ice": "Hoshizaki",
+          "garnish": "Orange peel garnish",
+          "style": "shaken",
+          "instructions": "Add 1.5 oz of soda to bottom of collins. Add other ingredients to the shaker. Shake well for 5 seconds. Strain into collins glass over hoshizaki. Garnish.",
+          "lines": [
+            {
+              "quantity": 3,
+              "unit": "oz",
+              "ingredient": "Full batch",
+              "linked_recipe": "cara-cara-batch"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Cara Cara Juice"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Lemon Juice"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Soda",
+              "note": "in bottom of glass",
+              "item": "Soda Water"
+            }
+          ],
+          "volume_oz": 6.0
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "volume_oz": 6.0,
+          "glass": "Round Bottom Collins Glass",
+          "ice": "Hoshizaki",
+          "garnish": "Orange Swath",
+          "style": "shaken",
+          "instructions": "Add 1.5 oz of soda to the bottom of Collins. Add other ingredients to the shaker. Shake well for 5 seconds. Strain into glass over hoshizaki. Garnish.",
+          "lines": [
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Judson & Moore Vodka"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Barsol Pisco Quebranta"
+            },
+            {
+              "quantity": 1,
+              "unit": "oz",
+              "ingredient": "Purple Corn / Cara Cara Syrup"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Cara Cara Juice"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Lemon Juice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lulo-margarita",
+      "name": "Lulo Margarita",
+      "kind": "cocktail",
+      "section": "classics",
+      "status": "active",
+      "on_menu": true,
+      "base_spirit": "Tequila",
+      "description": "Arette Tequila Blanco, Lulo, Flor de Azar & Hoste Triple Sec, Honey, Charred Lime, Black Lime sea salt.",
+      "price_cents": 1500,
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "glass": "Rocks",
+          "ice": "Hoshizaki",
+          "garnish": "Charred Lime Wheel, Pinch of Black lime sea salt",
+          "style": "shaken",
+          "instructions": "Add ingredients to shaker. Shake well until shaker gets a little frosty. Strain into rocks glass over Hoshizaki. Place Lime wheel on top and sprinkle black lime salt over it.",
+          "notes": "If they want it spicy add 1/3 dropper of Serrano tincture to shaker.",
+          "lines": [
+            {
+              "quantity": 3,
+              "unit": "oz",
+              "ingredient": "Batch",
+              "linked_recipe": "lulo-margarita-batch"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "3.8% Acid Solution"
+            }
+          ],
+          "volume_oz": 5.5
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "volume_oz": 5.5,
+          "glass": "Bodega Rocks",
+          "ice": "Hoshizaki",
+          "garnish": "Charred Lime Wheel, Pinch of Black lime sea salt",
+          "style": "shaken",
+          "instructions": "Add ingredients to shaker. Shake well until shaker gets a little frosty. Strain into rocks glass over Hoshizaki. Place Lime wheel on top and sprinkle black lime salt over it.",
+          "notes": "If they want it spicy add 1/3 dropper of Serrano tincture to shaker.",
+          "lines": [
+            {
+              "quantity": 2,
+              "unit": "oz",
+              "ingredient": "Arette Blanco Tequila"
+            },
+            {
+              "quantity": 0.5,
+              "heavy": true,
+              "unit": "oz",
+              "ingredient": "1:1 mix Flor de Azar and Hoste Triple Sec"
+            },
+            {
+              "quantity": 0.5,
+              "heavy": true,
+              "unit": "oz",
+              "ingredient": "Lulo Honey"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "3.8% Acid Solution"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "daiquiri",
+      "name": "Daiquiri",
+      "kind": "cocktail",
+      "section": "classics",
+      "status": "active",
+      "on_menu": false,
+      "base_spirit": "Rum",
+      "description": "Clairin Milot Rum, Zhumir Aguardiente, Plantaray 3 Stars, Guanabana, Lime",
+      "price_cents": 1500,
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "glass": "Coupe",
+          "ice": "Nope",
+          "garnish": "Thin Lime Wheel",
+          "style": "shaken",
+          "instructions": "Add ingredients to shaker. Shake well until shaker gets a little frosty. Double strain into chilled coupe and garnish.",
+          "lines": [
+            {
+              "quantity": 2,
+              "unit": "oz",
+              "ingredient": "Spirit batch",
+              "linked_recipe": "daiquiri-spirit-batch"
+            },
+            {
+              "quantity": 0.75,
+              "heavy": true,
+              "unit": "oz",
+              "ingredient": "Guanabana syrup"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Lime Juice"
+            }
+          ],
+          "volume_oz": 5.0
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "volume_oz": 5.0,
+          "glass": "Coupe",
+          "ice": "Nope",
+          "garnish": "Thin Lime Wheel",
+          "style": "shaken",
+          "instructions": "Add ingredients to shaker. Shake well until shaker gets a little frosty. Double strain into chilled coupe and garnish.",
+          "lines": [
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Clairin Milot Rum"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Zhumir Aguardiente"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Plantaray 3 Stars"
+            },
+            {
+              "quantity": 0.75,
+              "heavy": true,
+              "unit": "oz",
+              "ingredient": "Guanabana syrup"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Lime Juice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "espresso-martini",
+      "name": "Espresso Martini",
+      "kind": "cocktail",
+      "section": "classics",
+      "status": "active",
+      "on_menu": false,
+      "base_spirit": "Vodka",
+      "description": "Vodka, Espresso, Apologue Aronia Berry, Averna, Roasted Cacao Nib Panela, Reishi Mushroom",
+      "price_cents": 1500,
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "volume_oz": 6.0,
+          "glass": "Coupe",
+          "ice": "Nope",
+          "garnish": "Reishi Mushroom Dusting",
+          "style": "shaken",
+          "instructions": "Add ingredients to shaker. Shake well until shaker gets a little frosty. Double strain into chilled coupe and lightly dust with Reishi Mushroom.",
+          "lines": [
+            {
+              "quantity": 4,
+              "unit": "oz",
+              "ingredient": "Full Batch",
+              "linked_recipe": "espresso-martini-batch"
+            }
           ]
         },
         {
           "kind": "full",
           "label": "Full build",
-          "style": "built",
-          "glass": "Collins",
-          "ice": "Spear",
-          "garnish": "Lemon twist",
-          "instructions": "Build whisky and lemon over a spear. Top with soda. Stir once.",
+          "volume_oz": 5.5,
+          "glass": "Coupe",
+          "ice": "Nope",
+          "garnish": "Reishi Mushroom Dusting",
+          "style": "shaken",
+          "instructions": "Add ingredients to shaker. Good shake - 6 seconds. Double strain into chilled coupe and lightly dust with Reishi Mushroom.",
           "lines": [
-            { "quantity": 1.5, "unit": "oz", "ingredient": "Sample Whisky" },
-            { "quantity": 0.25, "unit": "oz", "ingredient": "Lemon juice" },
-            { "quantity": 4, "unit": "oz", "ingredient": "Sample Soda", "note": "top" }
+            {
+              "quantity": 1.75,
+              "unit": "oz",
+              "ingredient": "Vodka"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Espresso"
+            },
+            {
+              "quantity": 0.25,
+              "unit": "oz",
+              "ingredient": "Aronia Berry Liqueur",
+              "item": "Apologue Aronia Berry Liqueur"
+            },
+            {
+              "quantity": 0.25,
+              "unit": "oz",
+              "ingredient": "Averna"
+            },
+            {
+              "quantity": 0.75,
+              "heavy": true,
+              "unit": "oz",
+              "ingredient": "Cacao Nib Panela Syrup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "aperol-spritz",
+      "name": "Aperol Spritz +",
+      "kind": "cocktail",
+      "section": "classics",
+      "status": "active",
+      "on_menu": false,
+      "base_spirit": "Aperol",
+      "description": "Aperol, Can de la Calle Agave Wine, Cueva Nueva Spanish Vermouth, Prosecco, Soda",
+      "price_cents": 1400,
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "volume_oz": 7.0,
+          "glass": "Collins Glass",
+          "ice": "Hoshizaki",
+          "garnish": "Orange Half Wheel",
+          "style": "built",
+          "instructions": "Add 2 oz of Soda to Collins Glass over hoshizaki Ice. Add 2 oz of liqueur blend. Top with Prosecco.",
+          "lines": [
+            {
+              "quantity": 2,
+              "unit": "oz",
+              "ingredient": "Batch",
+              "linked_recipe": "aperol-spritz-batch"
+            },
+            {
+              "quantity": 3,
+              "unit": "oz",
+              "ingredient": "Prosecco"
+            },
+            {
+              "quantity": 2,
+              "unit": "oz",
+              "ingredient": "Soda Water"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "volume_oz": 7.0,
+          "glass": "Stemmed Wine Glass",
+          "ice": "Hoshizaki",
+          "garnish": "Orange Half Wheel",
+          "style": "built",
+          "instructions": "Add 2 oz of Soda to Collins Glass over hoshizaki Ice. Add 2 oz of liqueur blend. Top with Prosecco.",
+          "lines": [
+            {
+              "quantity": 1.25,
+              "unit": "oz",
+              "ingredient": "Aperol"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Can de la Calle Agave Wine"
+            },
+            {
+              "quantity": 0.25,
+              "unit": "oz",
+              "ingredient": "Cueva Nueva Vermouth"
+            },
+            {
+              "quantity": 3,
+              "unit": "oz",
+              "ingredient": "Prosecco"
+            },
+            {
+              "quantity": 2,
+              "unit": "oz",
+              "ingredient": "Soda Water"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "old-fashioned",
+      "name": "Old Fashioned",
+      "kind": "cocktail",
+      "section": "classics",
+      "status": "active",
+      "on_menu": false,
+      "base_spirit": "Bourbon or Mezcal",
+      "description": "Judson & Moore Bourbon or Ilegal Reposado Mezcal\nPlantain Maduros, Lapsang Souchong, Demerara, Ango + Orange Bitters, Lemon Oil",
+      "price_cents": 1700,
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "volume_oz": 3.0,
+          "glass": "Rocks",
+          "ice": "XL Cube",
+          "garnish": "Orange and Lemon Swaths",
+          "style": "freezer_door",
+          "instructions": "Freezer door style. Add bitters to rocks glass over XL cube in chilled rocks glass. Pour in 2.75 oz of batch. Add 2 drops saline solution. Garnish with the two swaths spun together in a spiral.",
+          "lines": [
+            {
+              "quantity": 2.75,
+              "unit": "oz",
+              "ingredient": "Batch",
+              "linked_recipe": "whiskey-old-fashioned-batch"
+            },
+            {
+              "quantity": 1,
+              "unit": "dash",
+              "ingredient": "Bittercube Orange"
+            },
+            {
+              "quantity": 1,
+              "unit": "dash",
+              "ingredient": "Angostura Bitters"
+            },
+            {
+              "quantity": 2,
+              "unit": "drops",
+              "ingredient": "Saline Solution"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "volume_oz": 3.0,
+          "glass": "Rocks",
+          "ice": "XL Cube",
+          "garnish": "Lemon + Orange Swaths",
+          "style": "freezer_door",
+          "instructions": "Freezer door style. Add bitters to rocks glass over XL cube in chilled rocks glass. Pour in 2.75 oz of batch. Add 2 drops saline solution. Garnish.",
+          "lines": [
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Infused Judson & Moore Bourbon or Ilegal Mezcal"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Hoste Bourbon"
+            },
+            {
+              "quantity": 1,
+              "unit": "tsp",
+              "ingredient": "Demerara Syrup"
+            },
+            {
+              "quantity": 1,
+              "unit": "dash",
+              "ingredient": "Bittercube Orange"
+            },
+            {
+              "quantity": 1,
+              "unit": "dash",
+              "ingredient": "Angostura Bitters"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Lapsang Souchong",
+              "item": "Lapsang Souchong Tea"
+            },
+            {
+              "quantity": 2,
+              "unit": "drops",
+              "ingredient": "Saline Solution"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "negroni",
+      "name": "Negroni",
+      "kind": "cocktail",
+      "section": "classics",
+      "status": "active",
+      "on_menu": false,
+      "base_spirit": "Gin or Mezcal",
+      "description": "Letherbee Gin or Yola Mezcal\nPunt e Mes, Cueva Nueva Vermouth, Aperol, Campari, Guajillo Chile, Tomato",
+      "price_cents": 1500,
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "volume_oz": 4.5,
+          "glass": "Rocks",
+          "ice": "XL Cube",
+          "garnish": "Half Orange Wheel",
+          "style": "freezer_door",
+          "instructions": "Freezer door style. Pour 3.5 oz of batch over XL cube in chilled rocks glass. Add saline drops. Garnish.",
+          "lines": [
+            {
+              "quantity": 3.5,
+              "unit": "oz",
+              "ingredient": "Batch",
+              "linked_recipe": "negroni-batch"
+            },
+            {
+              "quantity": 2,
+              "unit": "drops",
+              "ingredient": "Saline Solution"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "volume_oz": 4.5,
+          "glass": "Rocks",
+          "ice": "XL Cube",
+          "garnish": "Half Orange Wheel",
+          "style": "freezer_door",
+          "instructions": "Freezer door style. Pour 3 oz of batch over XL cube in chilled rocks glass. Add saline drops. Garnish.",
+          "lines": [
+            {
+              "quantity": 1.25,
+              "unit": "oz",
+              "ingredient": "Letherbee Gin or Yola Mezcal"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Punt e Mes"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Cueva Nueva Vermouth"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Aperol"
+            },
+            {
+              "quantity": 0.25,
+              "unit": "oz",
+              "ingredient": "Campari"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Tomato Guajillo Chile Tea Dilution Mix",
+              "linked_recipe": "negroni-dilution-mix"
+            },
+            {
+              "quantity": 2,
+              "unit": "drops",
+              "ingredient": "Saline Solution"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dirty-martini",
+      "name": "Dirty Martini",
+      "kind": "cocktail",
+      "section": "classics",
+      "status": "active",
+      "on_menu": false,
+      "base_spirit": "Gin or Vodka",
+      "description": "Condessa Gin or Ketel One Vodka\nLacto Tomatillo Brine, Marjoram Infused Olive Oil, Lemon Oil",
+      "price_cents": 1500,
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "volume_oz": 4.0,
+          "glass": "Chilled Coupe",
+          "ice": "Nope",
+          "garnish": "Olive Oil Drops. Lemon Expressed + Discarded",
+          "style": "freezer_door",
+          "instructions": "Freezer door style. 3 Sprays Dolin Dry Vermouth into chilled coupe. Pour 3 oz of batch. Garnish.",
+          "lines": [
+            {
+              "quantity": 4,
+              "unit": "oz",
+              "ingredient": "Batch",
+              "linked_recipe": "dirty-martini-batch"
+            },
+            {
+              "quantity": 3,
+              "unit": "sprays",
+              "ingredient": "Dolin Dry Vermouth"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "volume_oz": 4.0,
+          "glass": "Chilled Coupe",
+          "ice": "Nope",
+          "garnish": "Olive Oil Drops. Lemon Expressed + Discarded",
+          "style": "freezer_door",
+          "instructions": "Freezer door style. 3 Sprays Dolin Dry Vermouth into chilled coupe. Pour 3 oz of batch. Garnish.",
+          "lines": [
+            {
+              "quantity": 2.5,
+              "unit": "oz",
+              "ingredient": "Condessa Gin or Ketel One Vodka"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Lacto Tomatillo Brine"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Filtered Water"
+            },
+            {
+              "quantity": 3,
+              "unit": "sprays",
+              "ingredient": "Dolin Dry Vermouth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "passionfruit-verbena",
+      "name": "Passionfruit-Verbena",
+      "kind": "cocktail",
+      "section": "carbonated",
+      "status": "active",
+      "on_menu": false,
+      "base_spirit": "Vodka or Tequila",
+      "description": "Vodka or Tequila, Passionfruit, Lemon Verbena, Lemon Juice",
+      "price_cents": 1200,
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "volume_oz": 8.5,
+          "glass": "Collins",
+          "ice": "Hoshizaki",
+          "garnish": "Lemon expressed and Discarded",
+          "style": "built",
+          "instructions": "Add all ingredients to collins glass over ice.",
+          "lines": [
+            {
+              "quantity": 3,
+              "unit": "oz",
+              "ingredient": "Passionfruit Verbena, simple, acid solution mix",
+              "linked_recipe": "passionfruit-verbena-seltzer"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Vodka or Tequila"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Lime Juice"
+            },
+            {
+              "quantity": 3.5,
+              "unit": "oz",
+              "ingredient": "Soda Water"
+            }
           ]
         },
         {
           "kind": "draft",
           "label": "Draft",
+          "volume_oz": 8.5,
+          "glass": "Collins",
+          "ice": "Hoshizaki",
+          "garnish": "Lemon expressed and Discarded",
           "style": "draft",
-          "yield_count": 80,
-          "instructions": "Combine in a clean keg. Carbonate at 40 psi overnight.",
+          "instructions": "Add all ingredients to collins glass over ice.",
           "lines": [
-            { "quantity": 3.5, "unit": "L", "ingredient": "Sample Whisky" },
-            { "quantity": 0.6, "unit": "L", "ingredient": "Lemon juice", "note": "fine-strained" },
-            { "quantity": 10, "unit": "L", "ingredient": "Filtered water" }
+            {
+              "quantity": 6.5,
+              "unit": "oz",
+              "ingredient": "Mix from draft",
+              "linked_recipe": "passionfruit-verbena-seltzer"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Vodka or Tequila"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Lemon Juice"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "volume_oz": 8.5,
+          "glass": "Collins",
+          "ice": "Hoshizaki",
+          "garnish": "Lemon expressed and Discarded",
+          "style": "built",
+          "instructions": "Add all ingredients to collins glass over ice.",
+          "lines": [
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Vodka or Tequila"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Passionfruit Cidron Mix"
+            },
+            {
+              "quantity": 1,
+              "unit": "oz",
+              "ingredient": "Simple Syrup"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Lemon Juice"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "3.8% Acid Solution"
+            },
+            {
+              "quantity": 3.5,
+              "unit": "oz",
+              "ingredient": "Soda water"
+            }
           ]
         }
       ]
     },
     {
-      "slug": "sample-old-fashioned",
-      "name": "Sample Old Fashioned",
+      "slug": "blueberry-tamarind",
+      "name": "Blueberry-Tamarind",
+      "kind": "cocktail",
+      "section": "carbonated",
+      "status": "active",
+      "on_menu": false,
+      "base_spirit": "Vodka or Tequila",
+      "description": "Vodka or Tequila, Wild Blueberry, Tamarind, Lime Juice",
+      "price_cents": 1200,
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "volume_oz": 8.5,
+          "glass": "Collins",
+          "ice": "Hoshizaki",
+          "garnish": "Orange expressed and Discarded",
+          "style": "built",
+          "instructions": "Add all ingredients to collins glass over ice.",
+          "lines": [
+            {
+              "quantity": 3,
+              "unit": "oz",
+              "ingredient": "Blueberry Tamarind, simple, acid solution mix",
+              "linked_recipe": "blueberry-tamarind-seltzer"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Vodka or Tequila"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Lime Juice"
+            },
+            {
+              "quantity": 3.5,
+              "unit": "oz",
+              "ingredient": "Soda Water"
+            }
+          ]
+        },
+        {
+          "kind": "draft",
+          "label": "Draft",
+          "volume_oz": 8.5,
+          "glass": "Collins",
+          "ice": "Hoshizaki",
+          "garnish": "Orange Expressed and discarded",
+          "style": "draft",
+          "instructions": "Add all ingredients to collins glass over ice.",
+          "lines": [
+            {
+              "quantity": 6.5,
+              "unit": "oz",
+              "ingredient": "Mix from draft",
+              "linked_recipe": "blueberry-tamarind-seltzer"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Vodka or Tequila"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Lime Juice"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "volume_oz": 8.5,
+          "glass": "Collins",
+          "ice": "Hoshizaki",
+          "garnish": "Orange Expressed and discarded",
+          "style": "built",
+          "instructions": "Add all ingredients to collins glass over ice.",
+          "lines": [
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Vodka or Tequila"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Blueberry Tamarind Mix"
+            },
+            {
+              "quantity": 1,
+              "unit": "oz",
+              "ingredient": "Simple Syrup"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Lime Juice"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "3.8% Acid Solution"
+            },
+            {
+              "quantity": 3.5,
+              "unit": "oz",
+              "ingredient": "Soda water"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tea",
+      "name": "Tea",
+      "kind": "cocktail",
+      "section": "carbonated",
+      "status": "in_development",
+      "on_menu": false,
+      "base_spirit": "Vodka",
+      "description": "Vodka, Yerba Mate, Black Tea, Lemon, (Ginger?)",
+      "builds": [
+        {
+          "kind": "service",
+          "label": "Service",
+          "volume_oz": 6.0,
+          "glass": "Collins",
+          "ice": "Hoshizaki",
+          "garnish": "Half Lemon Wheel",
+          "style": "shaken",
+          "instructions": "Add all ingredients to shaker. Shake for 5 seconds. Double strain into collins glass over hoshizaki cubes.",
+          "lines": [
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Vodka"
+            },
+            {
+              "quantity": 2.5,
+              "unit": "oz",
+              "ingredient": "Sweetened Tea Mix",
+              "linked_recipe": "sweetened-tea-batch"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Lemon Juice"
+            }
+          ]
+        },
+        {
+          "kind": "draft",
+          "label": "Draft",
+          "volume_oz": 6.0,
+          "glass": "Collins",
+          "ice": "Hoshizaki",
+          "garnish": "Half Lemon Wheel",
+          "style": "draft",
+          "instructions": "Add all ingredients to shaker. Shake for 5 seconds. Double strain into collins glass over hoshizaki cubes.",
+          "lines": [
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Vodka"
+            },
+            {
+              "quantity": 2.5,
+              "unit": "oz",
+              "ingredient": "Sweetened Tea Mix",
+              "linked_recipe": "sweetened-tea-batch"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Lemon Juice"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "label": "Full build",
+          "volume_oz": 6.0,
+          "glass": "Collins",
+          "ice": "Hoshizaki",
+          "garnish": "Half Lemon Wheel",
+          "style": "shaken",
+          "instructions": "Add all ingredients to shaker. Shake for 5 seconds. Double strain into collins glass over hoshizaki cubes.",
+          "lines": [
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Vodka"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "oz",
+              "ingredient": "Yerba Mate, Black Tea Mix",
+              "item": "Yerba Mate / Black Tea Mix"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Lemon Juice"
+            },
+            {
+              "quantity": 1,
+              "unit": "oz",
+              "ingredient": "Simple Syrup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hemingway-daiquiri",
+      "name": "Hemingway Daiquiri",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "active",
+      "on_menu": false,
+      "base_spirit": "Rum",
+      "description": "Plantaray 3 stars, Maraschino, Grapefruit, Lime, Simple",
+      "builds": [
+        {
+          "kind": "full",
+          "label": "Full build",
+          "glass": "Coupe",
+          "ice": "Nope",
+          "garnish": "Thin Lime Wheel",
+          "style": "shaken",
+          "instructions": "Add ingredients to shaker. Shake well until shaker gets a little frosty. Double strain into chilled coupe and garnish.",
+          "lines": [
+            {
+              "quantity": 2,
+              "unit": "oz",
+              "ingredient": "Plantaray 3 Stars"
+            },
+            {
+              "quantity": 0.25,
+              "unit": "oz",
+              "ingredient": "Maraschino"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Grapefruit Juice"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Simple Syrup"
+            },
+            {
+              "quantity": 0.5,
+              "unit": "oz",
+              "ingredient": "Lime Juice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mezcal-or-tequila-classic-margarita",
+      "name": "Mezcal or Tequila Classic Margarita",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "active",
+      "on_menu": false,
+      "base_spirit": "Mezcal or Tequila",
+      "description": "Yola Mezcal or Arette Blanco, Hoste Triple Sec, Lime Juice",
+      "builds": [
+        {
+          "kind": "full",
+          "label": "Full build",
+          "glass": "Bodega Rocks",
+          "ice": "Hoshizaki",
+          "garnish": "Lime wedge, salt rim",
+          "style": "shaken",
+          "instructions": "Add ingredients to shaker. Shake well until shaker gets a little frosty. Double strain over hoshizaki in bodega rocks.",
+          "lines": [
+            {
+              "quantity": 2,
+              "unit": "oz",
+              "ingredient": "Yola Mezcal or Cazadores Blanco Tequila"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Lime Juice"
+            },
+            {
+              "quantity": 0.75,
+              "unit": "oz",
+              "ingredient": "Hoste Triple Sec"
+            },
+            {
+              "quantity": 0.25,
+              "unit": "oz",
+              "ingredient": "Simple Syrup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sazerac",
+      "name": "Sazerac",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "active",
+      "on_menu": false,
+      "base_spirit": "Rye",
+      "description": "Elijah Craig Rye, Peychauds, Demerara, Absinthe",
+      "builds": [
+        {
+          "kind": "full",
+          "label": "Full build",
+          "glass": "Chilled Rocks",
+          "ice": "Nope",
+          "garnish": "Absinthe spritz over the top, lemon peel expressed and discarded",
+          "style": "stirred",
+          "instructions": "Stir ingredients over ice well. 2 sprays absinthe in chilled rocks glass. Strain drink into glass. Garnish.",
+          "lines": [
+            {
+              "quantity": 2,
+              "unit": "oz",
+              "ingredient": "Elijah Craig Rye"
+            },
+            {
+              "quantity": 1,
+              "unit": "BS",
+              "ingredient": "Demerara",
+              "item": "Demerara Syrup"
+            },
+            {
+              "quantity": 5,
+              "unit": "dash",
+              "ingredient": "Peychauds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "corpse-reviver-2",
+      "name": "Corpse Reviver #2",
       "kind": "cocktail",
       "section": "call",
       "status": "needs_spec",
-      "base_spirit": "Bourbon or Rye",
-      "description": "Sample — replace from build sheet.",
+      "on_menu": false,
       "builds": []
     },
     {
-      "slug": "sample-negroni-batch",
-      "name": "Sample Negroni Batch",
+      "slug": "corn-and-oil",
+      "name": "Corn and Oil",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "jack-rose",
+      "name": "Jack Rose",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "standard-old-fashioned",
+      "name": "Standard Old Fashioned",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "hotel-nacional",
+      "name": "Hotel Nacional",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "last-word",
+      "name": "Last Word",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "manhattan",
+      "name": "Manhattan",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "negroni-call",
+      "name": "Negroni",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "pisco-sour",
+      "name": "Pisco Sour",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "clover-club",
+      "name": "Clover Club",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "southside",
+      "name": "Southside",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "gin-fizz",
+      "name": "Gin Fizz",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "mojito",
+      "name": "Mojito",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "vieux-carre",
+      "name": "Vieux Carre",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "sidecar",
+      "name": "Sidecar",
+      "kind": "cocktail",
+      "section": "call",
+      "status": "needs_spec",
+      "on_menu": false,
+      "builds": []
+    },
+    {
+      "slug": "paw-paw-verdita-spirit-batch",
+      "name": "Paw Paw Verdita Spirit Batch",
       "kind": "batch",
-      "status": "active",
-      "base_spirit": "Gin",
-      "description": "Sample — replace from build sheet.",
-      "shelf_life": "2 weeks",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Batch",
+          "yield_count": 67,
+          "lines": [
+            {
+              "quantity": 3,
+              "unit": "L",
+              "ingredient": "Cazadores Blanco Tequila"
+            },
+            {
+              "quantity": 1,
+              "unit": "L",
+              "ingredient": "Paw Paw liqueur",
+              "item": "Apologue Paw Paw Liqueur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "verdita-batch",
+      "name": "Verdita Batch",
+      "kind": "batch",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Batch",
+          "yield_count": 67,
+          "lines": [
+            {
+              "quantity": 2.5,
+              "unit": "L",
+              "ingredient": "Verdita"
+            },
+            {
+              "quantity": 1,
+              "unit": "L",
+              "ingredient": "Simple Syrup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tom-kha-batch",
+      "name": "White Guava Tom Kha Batch",
+      "kind": "batch",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Syrup batch",
+          "yield_count": 67,
+          "lines": [
+            {
+              "quantity": 3,
+              "unit": "L",
+              "ingredient": "Tom Ka Mix"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "L",
+              "ingredient": "White Guava Syrup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cara-cara-batch",
+      "name": "Cara Cara Batch",
+      "kind": "batch",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Batch",
+          "yield_count": 67,
+          "lines": [
+            {
+              "quantity": 3,
+              "unit": "L",
+              "ingredient": "Vodka"
+            },
+            {
+              "quantity": 1,
+              "unit": "L",
+              "ingredient": "Barsol Pisco Quebranta"
+            },
+            {
+              "quantity": 1.8,
+              "unit": "L",
+              "ingredient": "Purple Corn / Cara Cara Syrup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lulo-margarita-batch",
+      "name": "Lulo Margarita Batch",
+      "kind": "batch",
       "builds": [
         {
           "kind": "batch",
           "label": "Full batch",
           "yield_count": 67,
-          "style": "freezer_door",
-          "instructions": "Combine everything in a clean container. Stir to mix. Funnel into bottles, label and date. Store in the freezer door.",
           "lines": [
-            { "quantity": 1750, "unit": "ml", "ingredient": "Sample Gin" },
-            { "quantity": 1750, "unit": "ml", "ingredient": "Sample Campari" },
-            { "quantity": 1750, "unit": "ml", "ingredient": "Sample Sweet Vermouth" },
-            { "quantity": 1.65, "unit": "L", "ingredient": "Negroni Dilution Mix", "linked_recipe": "sample-negroni-dilution-mix" }
-          ]
-        },
-        {
-          "kind": "batch",
-          "label": "1 L bottle",
-          "yield_count": 9,
-          "style": "freezer_door",
-          "instructions": "Combine in a 1 L bottle. Cap, invert to mix, label and date.",
-          "lines": [
-            { "quantity": 250, "unit": "ml", "ingredient": "Sample Gin" },
-            { "quantity": 250, "unit": "ml", "ingredient": "Sample Campari" },
-            { "quantity": 250, "unit": "ml", "ingredient": "Sample Sweet Vermouth" },
-            { "quantity": 235, "unit": "ml", "ingredient": "Negroni Dilution Mix", "linked_recipe": "sample-negroni-dilution-mix" }
+            {
+              "quantity": 5,
+              "unit": "L",
+              "ingredient": "Lulo infused Arette Tequila + Triple Sec batch"
+            },
+            {
+              "quantity": 1.125,
+              "unit": "L",
+              "ingredient": "Lulo Honey"
+            }
           ]
         }
       ]
     },
     {
-      "slug": "sample-negroni-dilution-mix",
-      "name": "Sample Negroni Dilution Mix",
-      "kind": "prep",
-      "status": "active",
-      "description": "Sample — replace from build sheet.",
-      "shelf_life": "1 week",
+      "slug": "daiquiri-spirit-batch",
+      "name": "Daiquiri Spirit Batch",
+      "kind": "batch",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Spirit batch",
+          "yield_count": 67,
+          "lines": [
+            {
+              "quantity": 1.5,
+              "unit": "L",
+              "ingredient": "Zhumir Aguardiente"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "L",
+              "ingredient": "Plantaray 3 stars"
+            },
+            {
+              "quantity": 1,
+              "unit": "L",
+              "ingredient": "Clairin Milot",
+              "item": "Clairin Milot Rum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "espresso-martini-batch",
+      "name": "Espresso Martini Batch",
+      "kind": "batch",
       "builds": [
         {
           "kind": "batch",
           "label": "Full batch",
-          "instructions": "Combine in a clean container. Stir to dissolve. Label and date.",
+          "yield_count": 33,
           "lines": [
-            { "quantity": 2, "unit": "L", "ingredient": "Filtered water" },
-            { "quantity": 20, "unit": "drops", "ingredient": "Saline solution" }
+            {
+              "quantity": 1.75,
+              "unit": "L",
+              "ingredient": "Vodka"
+            },
+            {
+              "quantity": 1.5,
+              "unit": "L",
+              "ingredient": "Dark Matter Espresso",
+              "item": "Espresso"
+            },
+            {
+              "quantity": 800,
+              "unit": "ml",
+              "ingredient": "Cacao Nib Panela",
+              "item": "Cacao Nib Panela Syrup"
+            },
+            {
+              "quantity": 250,
+              "unit": "ml",
+              "ingredient": "Aronia Berry Liqueur",
+              "item": "Apologue Aronia Berry Liqueur"
+            },
+            {
+              "quantity": 250,
+              "unit": "ml",
+              "ingredient": "Averna"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "aperol-spritz-batch",
+      "name": "Aperol Spritz + Batch",
+      "kind": "batch",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Spirit batch",
+          "yield_count": 67,
+          "lines": [
+            {
+              "quantity": 2.5,
+              "unit": "L",
+              "ingredient": "Aperol"
+            },
+            {
+              "quantity": 1,
+              "unit": "L",
+              "ingredient": "Can de la Calle Agave Wine"
+            },
+            {
+              "quantity": 500,
+              "unit": "ml",
+              "ingredient": "Cueva Nueva",
+              "item": "Cueva Nueva Vermouth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "whiskey-old-fashioned-batch",
+      "name": "Whiskey Old Fashioned Batch",
+      "kind": "batch",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Small batch · 1 750ml bottle",
+          "yield_count": 100,
+          "lines": [
+            {
+              "quantity": 16,
+              "unit": "oz",
+              "ingredient": "Infused Spirit",
+              "note": "150 oz J&M Bourbon, 50 oz Hoste Bourbon"
+            },
+            {
+              "quantity": 6,
+              "unit": "oz",
+              "ingredient": "Lapsang Souchong Tea"
+            },
+            {
+              "quantity": 8,
+              "unit": "tsp",
+              "ingredient": "2:1 Demerara",
+              "note": "1 tsp per cocktail",
+              "item": "Demerara Syrup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mezcal-old-fashioned-batch",
+      "name": "Mezcal Old Fashioned Batch",
+      "kind": "batch",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Full batch",
+          "yield_count": 100,
+          "lines": [
+            {
+              "quantity": 200,
+              "unit": "oz",
+              "ingredient": "Infused Spirit",
+              "note": "150 oz Ilegal Mezcal, 50 oz Yola Mezcal"
+            },
+            {
+              "quantity": 75,
+              "unit": "oz",
+              "ingredient": "Lapsang Souchong Tea"
+            },
+            {
+              "quantity": 16,
+              "unit": "oz",
+              "ingredient": "2:1 Demerara",
+              "note": "1 tsp per cocktail",
+              "item": "Demerara Syrup"
+            }
+          ]
+        },
+        {
+          "kind": "batch",
+          "label": "Small batch",
+          "lines": [
+            {
+              "quantity": 16,
+              "unit": "oz",
+              "ingredient": "Infused Spirit",
+              "note": "150 oz Ilegal Mezcal, 50 oz Yola Mezcal"
+            },
+            {
+              "quantity": 6,
+              "unit": "oz",
+              "ingredient": "Lapsang Souchong Tea"
+            },
+            {
+              "quantity": 8,
+              "unit": "tsp",
+              "ingredient": "2:1 Demerara",
+              "note": "1 tsp per cocktail",
+              "item": "Demerara Syrup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "negroni-dilution-mix",
+      "name": "Negroni Dilution Mix",
+      "kind": "prep",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Full",
+          "lines": [
+            {
+              "quantity": 35,
+              "unit": "oz",
+              "ingredient": "Heirloom Tomato water"
+            },
+            {
+              "quantity": 35,
+              "unit": "oz",
+              "ingredient": "Guajillo Chile Tea"
+            },
+            {
+              "quantity": 30,
+              "unit": "oz",
+              "ingredient": "Water"
+            }
+          ]
+        },
+        {
+          "kind": "batch",
+          "label": "Small batch",
+          "lines": [
+            {
+              "quantity": 16,
+              "unit": "oz",
+              "ingredient": "Heirloom Tomato water"
+            },
+            {
+              "quantity": 16,
+              "unit": "oz",
+              "ingredient": "Guajillo Chile Tea"
+            },
+            {
+              "quantity": 13.5,
+              "unit": "oz",
+              "ingredient": "Water"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "negroni-batch",
+      "name": "Negroni Batch",
+      "kind": "batch",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Full batch",
+          "yield_count": 100,
+          "lines": [
+            {
+              "quantity": 125,
+              "unit": "oz",
+              "ingredient": "Letherbee Gin or Yola Mezcal"
+            },
+            {
+              "quantity": 50,
+              "unit": "oz",
+              "ingredient": "Punt e Mes"
+            },
+            {
+              "quantity": 50,
+              "unit": "oz",
+              "ingredient": "Cueva Nueva",
+              "item": "Cueva Nueva Vermouth"
+            },
+            {
+              "quantity": 50,
+              "unit": "oz",
+              "ingredient": "Aperol"
+            },
+            {
+              "quantity": 25,
+              "unit": "oz",
+              "ingredient": "Campari"
+            },
+            {
+              "quantity": 75,
+              "unit": "oz",
+              "ingredient": "Dilution Mix",
+              "note": "Tomato Tea + Guajillo Tea + Water",
+              "linked_recipe": "negroni-dilution-mix"
+            }
+          ]
+        },
+        {
+          "kind": "batch",
+          "label": "1 L bottle",
+          "yield_count": 18,
+          "notes": "1 liter bottle full",
+          "lines": [
+            {
+              "quantity": 22.5,
+              "unit": "oz",
+              "ingredient": "Letherbee Gin or Yola Mezcal"
+            },
+            {
+              "quantity": 9,
+              "unit": "oz",
+              "ingredient": "Punt e Mes"
+            },
+            {
+              "quantity": 9,
+              "unit": "oz",
+              "ingredient": "Cueva Nueva",
+              "item": "Cueva Nueva Vermouth"
+            },
+            {
+              "quantity": 9,
+              "unit": "oz",
+              "ingredient": "Aperol"
+            },
+            {
+              "quantity": 4.5,
+              "unit": "oz",
+              "ingredient": "Campari"
+            },
+            {
+              "quantity": 13.5,
+              "unit": "oz",
+              "ingredient": "Dilution Mix",
+              "note": "Tomato Tea + Guajillo Tea + Water",
+              "linked_recipe": "negroni-dilution-mix"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dirty-martini-batch",
+      "name": "Dirty Martini Batch",
+      "kind": "batch",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Full batch",
+          "yield_count": 50,
+          "lines": [
+            {
+              "quantity": 125,
+              "unit": "oz",
+              "ingredient": "Condessa Gin or Ketel One Vodka"
+            },
+            {
+              "quantity": 25,
+              "unit": "oz",
+              "ingredient": "Tomatillo Brine",
+              "item": "Lacto Tomatillo Brine"
+            },
+            {
+              "quantity": 40,
+              "unit": "oz",
+              "ingredient": "Filtered Water"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "blueberry-tamarind-seltzer",
+      "name": "Blueberry Tamarind Seltzer",
+      "kind": "batch",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Keg",
+          "yield_count": 80,
+          "notes": "Add vodka / tequila and lemon juice for service",
+          "lines": [
+            {
+              "quantity": 120,
+              "unit": "oz",
+              "ingredient": "Blueberry Tamarind Mix"
+            },
+            {
+              "quantity": 280,
+              "unit": "oz",
+              "ingredient": "Filtered Water"
+            },
+            {
+              "quantity": 80,
+              "unit": "oz",
+              "ingredient": "Simple Syrup"
+            },
+            {
+              "quantity": 40,
+              "unit": "oz",
+              "ingredient": "3.8% Acid Solution"
+            }
+          ]
+        },
+        {
+          "kind": "batch",
+          "label": "Non-keg",
+          "yield_count": 80,
+          "notes": "Add vodka / tequila and lemon juice for service",
+          "lines": [
+            {
+              "quantity": 120,
+              "unit": "oz",
+              "ingredient": "Blueberry Tamarind Mix"
+            },
+            {
+              "quantity": 80,
+              "unit": "oz",
+              "ingredient": "Simple Syrup"
+            },
+            {
+              "quantity": 40,
+              "unit": "oz",
+              "ingredient": "3.8% Acid Solution"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "passionfruit-verbena-seltzer",
+      "name": "Passionfruit Verbena Seltzer",
+      "kind": "batch",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Keg",
+          "yield_count": 80,
+          "notes": "Add vodka / tequila and lemon juice for service",
+          "lines": [
+            {
+              "quantity": 120,
+              "unit": "oz",
+              "ingredient": "Passionfruit Verbena Mix"
+            },
+            {
+              "quantity": 280,
+              "unit": "oz",
+              "ingredient": "Filtered Water"
+            },
+            {
+              "quantity": 80,
+              "unit": "oz",
+              "ingredient": "Simple Syrup"
+            },
+            {
+              "quantity": 40,
+              "unit": "oz",
+              "ingredient": "3.8% Acid Solution"
+            }
+          ]
+        },
+        {
+          "kind": "batch",
+          "label": "Non-keg",
+          "yield_count": 80,
+          "notes": "Add vodka / tequila and lemon juice for service",
+          "lines": [
+            {
+              "quantity": 120,
+              "unit": "oz",
+              "ingredient": "Passionfruit Verbena Mix"
+            },
+            {
+              "quantity": 80,
+              "unit": "oz",
+              "ingredient": "Simple Syrup"
+            },
+            {
+              "quantity": 40,
+              "unit": "oz",
+              "ingredient": "3.8% Acid Solution"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sweetened-tea-batch",
+      "name": "Sweetened Tea Batch",
+      "kind": "batch",
+      "builds": [
+        {
+          "kind": "batch",
+          "label": "Batch",
+          "lines": [
+            {
+              "quantity": 3,
+              "unit": "L",
+              "ingredient": "Yerba Mate / Black Tea Mix"
+            },
+            {
+              "quantity": 2,
+              "unit": "L",
+              "ingredient": "Simple Syrup"
+            }
           ]
         }
       ]
     }
   ],
   "inventory": [
-    { "name": "Sample Gin", "category": "spirits", "unit": "btl", "location": "Well" },
-    { "name": "Sample Whisky", "category": "spirits", "unit": "btl", "location": "Back bar" },
-    { "name": "Sample Campari", "category": "liqueurs", "unit": "btl", "location": "Back bar" },
-    { "name": "Sample Sweet Vermouth", "category": "liqueurs", "unit": "btl", "location": "Walk-in" },
-    { "name": "Sample Soda", "category": "wine_beer", "unit": "case", "location": "Walk-in" },
-    { "name": "Sample Negroni Batch", "category": "batches", "unit": "L", "location": "Freezer", "recipe": "sample-negroni-batch" },
-    { "name": "Sample Negroni Dilution Mix", "category": "preps", "unit": "L", "location": "Walk-in", "recipe": "sample-negroni-dilution-mix" }
+    {
+      "name": "Cazadores Blanco Tequila",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Arette Blanco Tequila",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Yola Mezcal",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Ilegal Mezcal",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Judson & Moore Vodka",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Ketel One Vodka",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Barsol Pisco Quebranta",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Clairin Milot Rum",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Zhumir Aguardiente",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Plantaray 3 Stars",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Judson & Moore Bourbon",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Hoste Bourbon",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Letherbee Gin",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Condessa Gin",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Elijah Craig Rye",
+      "category": "spirits",
+      "unit": "btl"
+    },
+    {
+      "name": "Apologue Paw Paw Liqueur",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Apologue Aronia Berry Liqueur",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Flor de Azar",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Hoste Triple Sec",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Averna",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Aperol",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Campari",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Punt e Mes",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Cueva Nueva Vermouth",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Dolin Dry Vermouth",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Maraschino",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Absinthe",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Bittercube Orange",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Angostura Bitters",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Peychauds",
+      "category": "liqueurs",
+      "unit": "btl"
+    },
+    {
+      "name": "Can de la Calle Agave Wine",
+      "category": "wine_beer",
+      "unit": "btl"
+    },
+    {
+      "name": "Prosecco",
+      "category": "wine_beer",
+      "unit": "btl"
+    },
+    {
+      "name": "High Life",
+      "category": "wine_beer",
+      "unit": "case"
+    },
+    {
+      "name": "Modelo",
+      "category": "wine_beer",
+      "unit": "case"
+    },
+    {
+      "name": "Soda Water",
+      "category": "wine_beer",
+      "unit": "case"
+    },
+    {
+      "name": "Simple Syrup",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "3.8% Acid Solution",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Saline Solution",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Demerara Syrup",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Verdita",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Tom Kha Base",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "White Guava Syrup",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Purple Corn / Cara Cara Syrup",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Lulo Honey",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Guanabana Syrup",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Cacao Nib Panela Syrup",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Lapsang Souchong Tea",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Lacto Tomatillo Brine",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Passionfruit Verbena Mix",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Blueberry Tamarind Mix",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Yerba Mate / Black Tea Mix",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Heirloom Tomato Water",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Guajillo Chile Tea",
+      "category": "preps",
+      "unit": "L"
+    },
+    {
+      "name": "Espresso",
+      "category": "produce",
+      "unit": "ea"
+    },
+    {
+      "name": "Lime Juice",
+      "category": "produce",
+      "unit": "L"
+    },
+    {
+      "name": "Lemon Juice",
+      "category": "produce",
+      "unit": "L"
+    },
+    {
+      "name": "Cara Cara Juice",
+      "category": "produce",
+      "unit": "L"
+    },
+    {
+      "name": "Grapefruit Juice",
+      "category": "produce",
+      "unit": "L"
+    },
+    {
+      "name": "Paw Paw Verdita Spirit Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "paw-paw-verdita-spirit-batch"
+    },
+    {
+      "name": "Verdita Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "verdita-batch"
+    },
+    {
+      "name": "White Guava Tom Kha Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "tom-kha-batch"
+    },
+    {
+      "name": "Cara Cara Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "cara-cara-batch"
+    },
+    {
+      "name": "Lulo Margarita Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "lulo-margarita-batch"
+    },
+    {
+      "name": "Daiquiri Spirit Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "daiquiri-spirit-batch"
+    },
+    {
+      "name": "Espresso Martini Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "espresso-martini-batch"
+    },
+    {
+      "name": "Aperol Spritz + Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "aperol-spritz-batch"
+    },
+    {
+      "name": "Whiskey Old Fashioned Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "whiskey-old-fashioned-batch"
+    },
+    {
+      "name": "Mezcal Old Fashioned Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "mezcal-old-fashioned-batch"
+    },
+    {
+      "name": "Negroni Dilution Mix",
+      "category": "preps",
+      "unit": "L",
+      "recipe": "negroni-dilution-mix"
+    },
+    {
+      "name": "Negroni Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "negroni-batch"
+    },
+    {
+      "name": "Dirty Martini Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "dirty-martini-batch"
+    },
+    {
+      "name": "Blueberry Tamarind Seltzer",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "blueberry-tamarind-seltzer"
+    },
+    {
+      "name": "Passionfruit Verbena Seltzer",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "passionfruit-verbena-seltzer"
+    },
+    {
+      "name": "Sweetened Tea Batch",
+      "category": "batches",
+      "unit": "L",
+      "recipe": "sweetened-tea-batch"
+    }
   ]
 }

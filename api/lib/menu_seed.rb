@@ -50,7 +50,7 @@ class MenuSeed
           base_spirit: row["base_spirit"],
           description: row["description"],
           price_cents: row["price_cents"],
-          volume_oz: row["volume_oz"],
+          on_menu: row.fetch("on_menu", false),
           shelf_life: row["shelf_life"],
           position: index
         )
@@ -84,7 +84,7 @@ class MenuSeed
         recipe.builds.destroy_all
         row.fetch("builds", []).each_with_index do |build_row, build_index|
           build = recipe.builds.create!(
-            build_row.slice("kind", "label", "yield_count", "style", "glass", "ice", "garnish", "instructions", "notes")
+            build_row.slice("kind", "label", "yield_count", "volume_oz", "style", "glass", "ice", "garnish", "instructions", "notes")
               .merge("position" => build_index)
           )
           build_row.fetch("lines", []).each_with_index do |line, line_index|
@@ -98,7 +98,8 @@ class MenuSeed
       linked = line["linked_recipe"] && recipes.fetch(line["linked_recipe"]) do
         raise ArgumentError, "#{recipe.slug}: line #{line['ingredient']} links unknown recipe #{line['linked_recipe']}"
       end
-      item = items_by_name[line.fetch("ingredient").downcase]
+      # "item" names the inventory bottle when the doc's wording differs from it.
+      item = items_by_name[line.fetch("item", line.fetch("ingredient")).downcase]
       @unmatched_lines << "#{recipe.name} (#{build.label || build.kind}): #{line['ingredient']}" unless item || linked
 
       build.lines.create!(

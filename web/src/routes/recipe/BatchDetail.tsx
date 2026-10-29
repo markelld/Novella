@@ -9,7 +9,7 @@ import type { Build, Recipe, StaffRecipe } from './queries'
 import { StaffBatchTools } from './StaffBatchTools'
 
 export function BatchDetail({ recipe, staff }: { recipe: Recipe; staff: StaffRecipe | null }) {
-  const [buildId, setBuildId] = useState(recipe.builds[0]?.id)
+  const [buildId, setBuildId] = useState(recipe.defaultBuild?.id)
   const build = recipe.builds.find((b) => b.id === buildId) ?? recipe.builds[0]
   const kindLabel = recipe.kind === 'PREP' ? 'Prep' : 'Batch'
 
