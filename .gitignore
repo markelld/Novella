@@ -1,0 +1,20 @@
+.DS_Store
+.env*
+!.env.example
+
+# api
+/api/.bundle
+/api/log/*
+/api/tmp/*
+/api/storage/*
+/api/config/master.key
+/api/config/credentials/*.key
+!/api/log/.keep
+!/api/tmp/.keep
+!/api/storage/.keep
+
+# web
+/web/node_modules
+/web/dist
+/web/*.local
+/web/coverage
