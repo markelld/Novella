@@ -1,9 +1,14 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Re-run any time: `bin/rails db:seed`. See lib/menu_seed.rb for what it keeps.
+MenuSeed.load
+
+if Rails.env.development?
+  {
+    "manager@novela.test" => { name: "Dev Manager", role: "manager" },
+    "bartender@novela.test" => { name: "Dev Bartender", role: "bartender" }
+  }.each do |email, attrs|
+    User.find_or_create_by!(email_address: email) do |user|
+      user.assign_attributes(attrs.merge(password: "novela-dev"))
+    end
+  end
+  puts "Dev logins: manager@novela.test / bartender@novela.test (password: novela-dev)"
+end

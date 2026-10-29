@@ -10,9 +10,86 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_143652) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_29_144106) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "build_lines", force: :cascade do |t|
+    t.bigint "build_id", null: false
+    t.integer "position", default: 0, null: false
+    t.decimal "quantity", precision: 10, scale: 3
+    t.boolean "heavy", default: false, null: false
+    t.string "unit"
+    t.string "ingredient", null: false
+    t.string "note"
+    t.bigint "linked_recipe_id"
+    t.bigint "inventory_item_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["build_id"], name: "index_build_lines_on_build_id"
+    t.index ["inventory_item_id"], name: "index_build_lines_on_inventory_item_id"
+    t.index ["linked_recipe_id"], name: "index_build_lines_on_linked_recipe_id"
+    t.check_constraint "unit::text = ANY (ARRAY['oz'::character varying, 'ml'::character varying, 'L'::character varying, 'tsp'::character varying, 'BS'::character varying, 'dash'::character varying, 'drops'::character varying, 'sprays'::character varying]::text[])", name: "build_lines_unit_check"
+  end
+
+  create_table "builds", force: :cascade do |t|
+    t.bigint "recipe_id", null: false
+    t.string "kind", null: false
+    t.string "label"
+    t.integer "yield_count"
+    t.string "style"
+    t.string "glass"
+    t.string "ice"
+    t.string "garnish"
+    t.text "instructions"
+    t.text "notes"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["recipe_id"], name: "index_builds_on_recipe_id"
+    t.check_constraint "kind::text = ANY (ARRAY['service'::character varying, 'full'::character varying, 'draft'::character varying, 'batch'::character varying]::text[])", name: "builds_kind_check"
+    t.check_constraint "style::text = ANY (ARRAY['shaken'::character varying, 'stirred'::character varying, 'built'::character varying, 'freezer_door'::character varying, 'draft'::character varying]::text[])", name: "builds_style_check"
+  end
+
+  create_table "inventory_items", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "category", null: false
+    t.string "unit", default: "btl", null: false
+    t.decimal "par", precision: 8, scale: 2, default: "0.0", null: false
+    t.decimal "on_hand", precision: 8, scale: 2, default: "0.0", null: false
+    t.string "location"
+    t.string "vendor"
+    t.bigint "recipe_id"
+    t.boolean "archived", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "lower((name)::text)", name: "index_inventory_items_on_lower_name", unique: true
+    t.index ["recipe_id"], name: "index_inventory_items_on_recipe_id"
+    t.check_constraint "category::text = ANY (ARRAY['spirits'::character varying, 'liqueurs'::character varying, 'wine_beer'::character varying, 'batches'::character varying, 'preps'::character varying, 'produce'::character varying, 'supplies'::character varying]::text[])", name: "inventory_items_category_check"
+    t.check_constraint "unit::text = ANY (ARRAY['btl'::character varying, 'L'::character varying, 'case'::character varying, 'ea'::character varying]::text[])", name: "inventory_items_unit_check"
+  end
+
+  create_table "recipes", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.string "kind", null: false
+    t.string "section"
+    t.string "status", default: "active", null: false
+    t.string "base_spirit"
+    t.text "description"
+    t.integer "price_cents"
+    t.decimal "volume_oz", precision: 6, scale: 2
+    t.string "shelf_life"
+    t.integer "position", default: 0, null: false
+    t.bigint "updated_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_recipes_on_slug", unique: true
+    t.index ["updated_by_id"], name: "index_recipes_on_updated_by_id"
+    t.check_constraint "kind::text = ANY (ARRAY['cocktail'::character varying, 'batch'::character varying, 'prep'::character varying]::text[])", name: "recipes_kind_check"
+    t.check_constraint "section::text = ANY (ARRAY['rotating'::character varying, 'classics'::character varying, 'carbonated'::character varying, 'call'::character varying]::text[])", name: "recipes_section_check"
+    t.check_constraint "status::text = ANY (ARRAY['active'::character varying, 'in_development'::character varying, 'needs_spec'::character varying, 'retired'::character varying]::text[])", name: "recipes_status_check"
+  end
 
   create_table "sessions", force: :cascade do |t|
     t.bigint "user_id", null: false
@@ -37,5 +114,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_143652) do
     t.check_constraint "role::text = ANY (ARRAY['bartender'::character varying, 'manager'::character varying]::text[])", name: "users_role_check"
   end
 
+  add_foreign_key "build_lines", "builds"
+  add_foreign_key "build_lines", "inventory_items", on_delete: :nullify
+  add_foreign_key "build_lines", "recipes", column: "linked_recipe_id"
+  add_foreign_key "builds", "recipes"
+  add_foreign_key "inventory_items", "recipes"
+  add_foreign_key "recipes", "users", column: "updated_by_id"
   add_foreign_key "sessions", "users"
 end
