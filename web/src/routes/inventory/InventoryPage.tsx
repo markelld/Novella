@@ -9,7 +9,7 @@ import { cn } from '../../lib/cn'
 import { ItemSheet } from './ItemSheet'
 import { CATEGORIES, CATEGORY_LABEL, formatCount, formatDate, UNIT_LABEL } from './shared'
 
-export const InventoryDocument = graphql(`
+const InventoryDocument = graphql(`
   query Inventory($category: InventoryCategory, $search: String) {
     inventoryItems(category: $category, search: $search) {
       ...InventoryItemFields
