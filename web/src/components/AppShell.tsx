@@ -22,7 +22,7 @@ export function AppShell() {
       onUnauthenticated(() => {
         const { pathname, search } = window.location
         if (!isStaffPath(pathname)) return
-        client.cache.writeQuery({ query: MeQuery, data: { me: null } })
+        client.cache.writeQuery({ query: MeQuery, data: { __typename: 'Query', me: null } })
         navigate(signInPath(pathname + search), { replace: true })
       }),
     [navigate],

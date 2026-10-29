@@ -11,6 +11,8 @@ const config: CodegenConfig = {
       config: {
         useTypeImports: true,
         enumsAsTypes: true,
+        // Apollo adds __typename to every selection; optimistic responses need it typed.
+        nonOptionalTypename: true,
         scalars: { ISO8601DateTime: 'string' },
       },
     },

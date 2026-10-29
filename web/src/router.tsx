@@ -1,5 +1,5 @@
 import { createBrowserRouter } from 'react-router'
-import { AppShell } from './components/AppShell'
+import { AppShell, type RouteHandle } from './components/AppShell'
 import { ManagersOnly, RequireStaff } from './components/guards'
 import BatchesPage from './routes/BatchesPage'
 import BookPage from './routes/BookPage'
@@ -28,7 +28,13 @@ export const router = createBrowserRouter([
             element: <ManagersOnly />,
             children: [{ index: true, lazy: lazyPage(() => import('./routes/inventory/OrderSheetPage')) }],
           },
-          { path: 'count', element: <ComingSoon title="Count" /> },
+          { path: 'count', lazy: lazyPage(() => import('./routes/count/CountStartPage')) },
+          {
+            // One hand behind the bar: the count screen brings its own top and bottom bars.
+            path: 'count/:id',
+            handle: { chrome: false } satisfies RouteHandle,
+            lazy: lazyPage(() => import('./routes/count/CountFlowPage')),
+          },
           { path: 'account', lazy: lazyPage(() => import('./routes/account/AccountPage')) },
           {
             element: <ManagersOnly />,

@@ -1,0 +1,438 @@
+import { useMutation, useQuery } from '@apollo/client/react'
+import { useCallback, useState } from 'react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Icon } from '../../components/Icon'
+import { Badge, Button, ButtonLink, EmptyState, Eyebrow, FormError, Loading, PhotoPlaceholder } from '../../components/ui'
+import { graphql } from '../../gql'
+import type { CountQuery } from '../../gql/graphql'
+import { cn } from '../../lib/cn'
+import { CATEGORY_LABEL, formatCount, UNIT_LABEL } from '../inventory/shared'
+
+const CountDocument = graphql(`
+  query Count($id: ID!) {
+    count(id: $id) {
+      id
+      label
+      status
+      entries {
+        id
+        previous
+        quantity
+        item {
+          id
+          name
+          category
+          location
+          unit
+          par
+        }
+      }
+    }
+  }
+`)
+
+const SaveEntriesMutation = graphql(`
+  mutation SaveCountEntries($countId: ID!, $entries: [CountEntryInput!]!) {
+    saveCountEntries(countId: $countId, entries: $entries) {
+      entries {
+        id
+        quantity
+      }
+      errors {
+        message
+      }
+    }
+  }
+`)
+
+const SubmitCountMutation = graphql(`
+  mutation SubmitCount($countId: ID!) {
+    submitCount(countId: $countId) {
+      count {
+        id
+        status
+      }
+      errors {
+        message
+      }
+    }
+  }
+`)
+
+type Count = NonNullable<CountQuery['count']>
+type Entry = Count['entries'][number]
+
+const round = (value: number) => Math.max(0, Math.round(value * 100) / 100)
+/** A big swing from the last count is worth a second look. */
+const isVariance = (entry: Entry) => entry.quantity != null && entry.previous != null && Math.abs(entry.quantity - entry.previous) > 1
+
+export default function CountFlowPage() {
+  const { id = '' } = useParams()
+  const { data, loading } = useQuery(CountDocument, { variables: { id } })
+  const count = data?.count
+
+  if (loading && !data) return <Loading />
+  if (!count) return <EmptyState>That count doesn't exist.</EmptyState>
+  if (count.status === 'SUBMITTED') {
+    return (
+      <div className="flex flex-col items-start gap-4 p-4">
+        <EmptyState>This count was already submitted.</EmptyState>
+        <ButtonLink to="/inventory">Back to inventory</ButtonLink>
+      </div>
+    )
+  }
+  return <CountRunner count={count} />
+}
+
+function CountRunner({ count }: { count: Count }) {
+  const navigate = useNavigate()
+  const [params, setParams] = useSearchParams()
+  const reviewing = params.get('step') === 'review'
+  const firstUncounted = Math.max(0, count.entries.findIndex((e) => e.quantity == null))
+  const index = Math.min(Number(params.get('i') ?? firstUncounted) || 0, count.entries.length - 1)
+  const entry = count.entries[index]
+
+  const [saveEntries] = useMutation(SaveEntriesMutation)
+  // Entries whose save hasn't been confirmed. Saves retry on their own while
+  // offline (RetryLink); anything here blocks submitting.
+  const [unsaved, setUnsaved] = useState<Set<string>>(new Set())
+  const [failed, setFailed] = useState<Set<string>>(new Set())
+
+  const save = useCallback(
+    (target: Entry, quantity: number | null) => {
+      const mark = (setter: typeof setUnsaved, add: boolean) =>
+        setter((prev) => {
+          const next = new Set(prev)
+          if (add) next.add(target.id)
+          else next.delete(target.id)
+          return next
+        })
+      mark(setUnsaved, true)
+      mark(setFailed, false)
+      saveEntries({
+        variables: { countId: count.id, entries: [{ countEntryId: target.id, quantity }] },
+        optimisticResponse: {
+          __typename: 'Mutation',
+          saveCountEntries: {
+            __typename: 'SaveCountEntriesPayload',
+            entries: [{ __typename: 'CountEntry', id: target.id, quantity }],
+            errors: [],
+          },
+        },
+      })
+        .then(({ data }) => {
+          if (data?.saveCountEntries?.errors.length) throw new Error(data.saveCountEntries.errors[0].message)
+          mark(setUnsaved, false)
+        })
+        .catch(() => mark(setFailed, true))
+    },
+    [count.id, saveEntries],
+  )
+
+  const goTo = (next: number | 'review') =>
+    setParams(next === 'review' ? { step: 'review' } : { i: String(next) }, { replace: false })
+
+  if (reviewing) {
+    return (
+      <Review
+        count={count}
+        unsaved={unsaved}
+        failed={failed}
+        onRetry={() => count.entries.filter((e) => failed.has(e.id)).forEach((e) => save(e, e.quantity ?? null))}
+        onJump={(i) => goTo(i)}
+        onDone={() => navigate('/inventory', { replace: true })}
+      />
+    )
+  }
+
+  const total = count.entries.length
+  const counted = count.entries.filter((e) => e.quantity != null).length
+  const isLast = index === total - 1
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <header className="sticky top-0 z-20 border-b border-line bg-bg">
+        <div className="mx-auto flex h-16 max-w-2xl items-center gap-2 px-2">
+          <Link to="/count" className="grid size-12 place-items-center rounded-full hover:bg-surface-2" aria-label="Back to count locations">
+            <Icon name="arrowLeft" />
+          </Link>
+          <div className="min-w-0 flex-1 text-center">
+            <Eyebrow className="truncate">Count · {count.label}</Eyebrow>
+            <p className="type-display text-[22px]" aria-live="polite">
+              {index + 1} / {total}
+            </p>
+          </div>
+          <Link to="/inventory" className="grid size-12 place-items-center rounded-full hover:bg-surface-2" aria-label="Pause count">
+            <Icon name="pause" />
+          </Link>
+        </div>
+        <div
+          className="h-1 bg-surface-2"
+          role="progressbar"
+          aria-label="Items counted"
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={counted}
+        >
+          <div className="h-full bg-ink transition-[width]" style={{ width: `${(counted / total) * 100}%` }} />
+        </div>
+      </header>
+
+      {/* Remount per item so the stepper starts from that item's value. */}
+      <ItemCounter
+        key={entry.id}
+        entry={entry}
+        unsaved={unsaved.has(entry.id)}
+        isFirst={index === 0}
+        isLast={isLast}
+        onBack={() => (index === 0 ? navigate('/count') : goTo(index - 1))}
+        onSave={(quantity) => {
+          save(entry, quantity)
+          goTo(isLast ? 'review' : index + 1)
+        }}
+      />
+    </div>
+  )
+}
+
+function ItemCounter({
+  entry,
+  unsaved,
+  isFirst,
+  isLast,
+  onBack,
+  onSave,
+}: {
+  entry: Entry
+  unsaved: boolean
+  isFirst: boolean
+  isLast: boolean
+  onBack: () => void
+  onSave: (quantity: number) => void
+}) {
+  // Start from the last saved count, else what was on hand.
+  const [quantity, setQuantity] = useState(entry.quantity ?? entry.previous ?? 0)
+  const [typing, setTyping] = useState(false)
+  const unit = UNIT_LABEL[entry.item.unit]
+  const step = (delta: number) => setQuantity((q) => round(q + delta))
+  const setFraction = (fraction: number) => setQuantity((q) => round(Math.floor(q) + fraction))
+
+  return (
+    <>
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 pt-5 pb-[calc(120px+env(safe-area-inset-bottom))]">
+        <div className="flex gap-4">
+          <PhotoPlaceholder label="Photo" className="aspect-square w-24 shrink-0" />
+          <div className="min-w-0">
+            <Eyebrow className="mb-1">
+              {[CATEGORY_LABEL[entry.item.category], entry.item.location].filter(Boolean).join(' · ')}
+            </Eyebrow>
+            <h1 className="type-display text-[34px] break-words">{entry.item.name}</h1>
+            <p className="mt-1 text-muted">
+              Par {formatCount(entry.item.par)} {unit} · Last count {formatCount(entry.previous)}
+            </p>
+            {unsaved && (
+              <Badge tone="warn" className="mt-2">
+                Unsaved
+              </Badge>
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => step(-0.1)}
+            className="grid size-[84px] shrink-0 place-items-center rounded-[14px] border border-line bg-surface active:bg-surface-2"
+            aria-label="Minus 0.1"
+          >
+            <Icon name="minus" size={32} />
+          </button>
+          {typing ? (
+            <label className="min-w-0 flex-1">
+              <span className="sr-only">Quantity in {unit}</span>
+              <input
+                type="number"
+                inputMode="decimal"
+                min={0}
+                step={0.1}
+                autoFocus
+                value={quantity}
+                onChange={(event) => setQuantity(round(Number(event.target.value)))}
+                onBlur={() => setTyping(false)}
+                onKeyDown={(event) => event.key === 'Enter' && setTyping(false)}
+                className="type-display h-[84px] w-full rounded-[14px] border border-ink bg-bg text-center text-[64px]"
+              />
+            </label>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setTyping(true)}
+              className="min-w-0 flex-1 text-center"
+              aria-label={`Quantity ${formatCount(quantity)} ${unit}. Tap to type.`}
+            >
+              <span className="type-display block text-[64px] leading-none">{formatCount(quantity)}</span>
+              <span className="text-sm text-muted">{unit} · tap to type</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => step(0.1)}
+            className="grid size-[84px] shrink-0 place-items-center rounded-[14px] border border-line bg-surface active:bg-surface-2"
+            aria-label="Plus 0.1"
+          >
+            <Icon name="plus" size={32} />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-4 gap-2" role="group" aria-label="Quick amounts">
+          <QuickButton onClick={() => step(1)} label="+1 full" />
+          <QuickButton onClick={() => setFraction(0.75)} label="¾" aria="Partial: three quarters" />
+          <QuickButton onClick={() => setFraction(0.5)} label="½" aria="Partial: half" />
+          <QuickButton onClick={() => setFraction(0.25)} label="¼" aria="Partial: one quarter" />
+        </div>
+        <p className="-mt-3 text-sm text-muted">¾ ½ ¼ set the open bottle on top of the full ones.</p>
+      </main>
+
+      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)]">
+        <div className="mx-auto grid max-w-2xl grid-cols-[1fr_2fr] gap-3 p-3">
+          <Button variant="secondary" onClick={onBack} className="h-20 text-[17px]">
+            {isFirst ? 'Locations' : 'Back'}
+          </Button>
+          <Button onClick={() => onSave(quantity)} className="h-20 text-[17px]">
+            {isLast ? 'Finish & review' : 'Save & next'}
+          </Button>
+        </div>
+      </footer>
+    </>
+  )
+}
+
+function QuickButton({ label, aria, onClick }: { label: string; aria?: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={aria}
+      className="type-display h-20 rounded-[14px] border border-line bg-surface text-[24px] active:bg-surface-2"
+    >
+      {label}
+    </button>
+  )
+}
+
+/* ── Step 3: review ─────────────────────────────────────── */
+
+function Review({
+  count,
+  unsaved,
+  failed,
+  onRetry,
+  onJump,
+  onDone,
+}: {
+  count: Count
+  unsaved: Set<string>
+  failed: Set<string>
+  onRetry: () => void
+  onJump: (index: number) => void
+  onDone: () => void
+}) {
+  const [submitCount, { loading }] = useMutation(SubmitCountMutation, { refetchQueries: ['Inventory', 'CountStart'] })
+  const [error, setError] = useState<string | null>(null)
+  const indexed = count.entries.map((entry, index) => ({ entry, index }))
+  const uncounted = indexed.filter(({ entry }) => entry.quantity == null)
+  const variances = indexed.filter(({ entry }) => isVariance(entry))
+
+  const submit = async () => {
+    setError(null)
+    try {
+      const result = (await submitCount({ variables: { countId: count.id } })).data?.submitCount
+      if (result?.count) onDone()
+      else setError(result?.errors[0]?.message ?? "Couldn't submit the count.")
+    } catch {
+      setError("Couldn't reach the server. Your counts are saved; try submitting again.")
+    }
+  }
+
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col gap-6 px-4 py-6">
+      <div>
+        <Eyebrow className="mb-2">Count · {count.label} · review</Eyebrow>
+        <h1 className="type-display text-[44px]">Check &amp; submit</h1>
+        <p className="mt-2 text-muted">
+          {count.entries.length - uncounted.length} of {count.entries.length} counted. Submitting sets on hand for every counted item;
+          uncounted items keep their current number.
+        </p>
+      </div>
+
+      <FormError>{error}</FormError>
+      {unsaved.size > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-warn px-4 py-3 text-warn" role="status">
+          <span className="font-medium">
+            {unsaved.size} {unsaved.size === 1 ? 'entry is' : 'entries are'} still saving
+            {failed.size > 0 && ' (offline?)'}.
+          </span>
+          {failed.size > 0 && (
+            <Button size="sm" variant="secondary" onClick={onRetry}>
+              Retry
+            </Button>
+          )}
+        </div>
+      )}
+
+      <ReviewList title="Not counted" empty="Everything's counted." items={uncounted} onJump={onJump} detail={() => 'Not counted'} />
+      <ReviewList
+        title="Big changes"
+        empty="No big swings from the last count."
+        items={variances}
+        onJump={onJump}
+        detail={(entry) => `${formatCount(entry.previous)} → ${formatCount(entry.quantity)}`}
+      />
+
+      <div className="mt-auto grid grid-cols-[1fr_2fr] gap-3 pb-[env(safe-area-inset-bottom)]">
+        <Button variant="secondary" className="h-20" onClick={() => onJump(count.entries.length - 1)}>
+          Back
+        </Button>
+        <Button className="h-20 text-[17px]" onClick={submit} disabled={loading || unsaved.size > 0}>
+          {loading ? 'Submitting…' : 'Submit count'}
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+function ReviewList({
+  title,
+  empty,
+  items,
+  onJump,
+  detail,
+}: {
+  title: string
+  empty: string
+  items: { entry: Entry; index: number }[]
+  onJump: (index: number) => void
+  detail: (entry: Entry) => string
+}) {
+  return (
+    <section aria-label={title}>
+      <h2 className="type-display mb-3 text-[28px]">
+        {title} <span className="text-muted">{items.length}</span>
+      </h2>
+      {items.length === 0 ? (
+        <p className="text-muted">{empty}</p>
+      ) : (
+        <ul className="overflow-hidden rounded-[14px] border border-line bg-surface">
+          {items.map(({ entry, index }) => (
+            <li key={entry.id} className="border-t border-line first:border-t-0">
+              <button type="button" onClick={() => onJump(index)} className="flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-surface-2">
+                <span className="font-bold">{entry.item.name}</span>
+                <span className={cn('shrink-0 text-sm', isVariance(entry) ? 'font-bold text-warn' : 'text-muted')}>{detail(entry)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
