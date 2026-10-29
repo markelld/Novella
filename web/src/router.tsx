@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import { AppShell } from './components/AppShell'
 import { ManagersOnly, RequireStaff } from './components/guards'
 import NotFound from './routes/NotFound'
+import BatchesPage from './routes/BatchesPage'
 import BookPage from './routes/BookPage'
 import RecipePage from './routes/recipe/RecipePage'
 
@@ -15,7 +16,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <BookPage /> },
       { path: 'recipes/:slug', element: <RecipePage /> },
-      { path: 'batches', element: <Placeholder title="Batches & preps" /> },
+      { path: 'batches', element: <BatchesPage /> },
       { path: 'sign-in', element: <Placeholder title="Sign in" /> },
       {
         // Staff screens load on demand so public visitors never download them.
