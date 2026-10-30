@@ -12,7 +12,7 @@ module Errors
 
   class Forbidden < Coded
     CODE = "FORBIDDEN"
-    MESSAGE = "Managers only."
+    MESSAGE = "You don't have access to that."
   end
 
   class RateLimited < Coded

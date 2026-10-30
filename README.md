@@ -34,11 +34,14 @@ Open http://localhost:5173.
 
 ### Dev logins
 
-Created by the seed in development only. Password for both: `novela-dev`.
+Created by the seed in development only. Password for all of them: `novela-dev`.
 
 | Email | Role |
 |---|---|
-| `manager@novela.test` | Manager |
+| `admin@novela.test` | Admin |
+| `owner@novela.test` | Owner |
+| `director@novela.test` | Beverage director |
+| `head@novela.test` | Head bartender |
 | `bartender@novela.test` | Bartender |
 
 ## Updating the menu
@@ -99,9 +102,38 @@ cd web && npm run typecheck && npm run lint && npm test
 - Public screens never request staff fields. Staff extras load in a separate query that only runs when someone is signed in.
 - Sign-in sets a signed, httpOnly, SameSite=Lax session cookie. "Keep me signed in" makes it last 30 days; otherwise it's a browser-session cookie, with a 16-hour cap on the server.
 - Sign-in is rate-limited to 10 attempts per IP + email every 3 minutes (`RATE_LIMITED`).
-- There's no public sign-up. Managers add staff with a temporary password, and the new person must choose their own on first sign-in.
+- There's no public sign-up. Staff are added in the app (Account → Staff) with a temporary password, and the new person must choose their own on first sign-in.
 - Deactivating someone ends all of their sessions.
 - `/graphql` only accepts JSON `POST`s.
+
+## Staff roles
+
+From lowest to highest: **Bartender**, **Head bartender**, **Beverage director**, **Owner**, **Admin**. Each role can do everything the roles below it can.
+
+| Can… | Bartender | Head bartender | Beverage director | Owner | Admin |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Read the Book, run counts, log batches | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Add, edit and retire recipes; edit inventory | | ✓ | ✓ | ✓ | ✓ |
+| Add, change and deactivate bartenders | | ✓ | ✓ | ✓ | ✓ |
+| …head bartenders | | | ✓ | ✓ | ✓ |
+| …beverage directors and owners | | | | ✓ | ✓ |
+| …admins | | | | | ✓ |
+
+- You can only add or change people below you. Owners and admins can also manage their own level.
+- Nobody can change their own role or deactivate themselves.
+- There must always be at least one active owner.
+- In the code, `access: :manager` and `isManager` mean head bartender and up (`User::MANAGER_ROLES`).
+
+### The first account
+
+On a new server there's nobody to sign in as yet. Create the first account from the command line:
+
+```bash
+cd api
+bin/rails staff:create EMAIL=you@example.com NAME="Your Name"   # ROLE=admin by default
+```
+
+It prints a temporary password, and you choose your own on first sign-in. Add everyone else in the app.
 
 ## Counts
 

@@ -16,6 +16,6 @@ export function RequireStaff() {
 export function ManagersOnly({ children }: { children?: ReactNode }) {
   const { isManager, loading } = useMe()
   if (loading) return <Loading />
-  if (!isManager) return <EmptyState>Managers only. Ask a manager if you need this changed.</EmptyState>
+  if (!isManager) return <EmptyState>Head bartender and up only. Ask your head bartender if you need this changed.</EmptyState>
   return children ?? <Outlet />
 }

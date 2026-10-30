@@ -29,7 +29,7 @@ class AuthTest < ActiveSupport::TestCase
   end
 
   test "users lists staff for managers" do
-    names = execute(USERS, user: users(:manager)).dig("data", "users").map { it["name"] }
+    names = execute(USERS, user: users(:head_bartender)).dig("data", "users").map { it["name"] }
     assert_includes names, "Ben Bartender"
   end
 

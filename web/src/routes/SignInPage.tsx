@@ -102,7 +102,7 @@ function SignInForm() {
       <Button type="submit" size="lg" disabled={loading}>
         {loading ? 'Signing in…' : 'Sign in'}
       </Button>
-      <p className="text-center text-sm text-muted">New here? Ask a manager to set up your account.</p>
+      <p className="text-center text-sm text-muted">New here? Ask your head bartender to set up your account.</p>
     </form>
   )
 }

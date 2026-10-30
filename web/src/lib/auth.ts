@@ -1,6 +1,7 @@
 import { useApolloClient, useMutation, useQuery } from '@apollo/client/react'
 import { useNavigate } from 'react-router'
 import { graphql } from '../gql'
+import type { Role } from '../gql/graphql'
 
 export const MeQuery = graphql(`
   query Me {
@@ -11,6 +12,7 @@ export const MeQuery = graphql(`
       role
       initials
       mustChangePassword
+      assignableRoles
     }
   }
 `)
@@ -22,7 +24,8 @@ export function useMe() {
     me,
     loading: loading && !data,
     isStaff: !!me,
-    isManager: me?.role === 'MANAGER',
+    /** Head bartender and up: edit recipes and inventory, manage staff below them. */
+    isManager: !!me && me.role !== 'BARTENDER',
   }
 }
 
@@ -58,6 +61,14 @@ export function isStaffPath(pathname: string) {
   return /^\/(inventory|count|account)(\/|$)/.test(pathname) || /^\/recipes\/(new|[^/]+\/edit)$/.test(pathname)
 }
 
-export function roleLabel(role: string) {
-  return role === 'MANAGER' ? 'Manager' : 'Bartender'
+const ROLE_LABEL: Record<Role, string> = {
+  BARTENDER: 'Bartender',
+  HEAD_BARTENDER: 'Head bartender',
+  BEVERAGE_DIRECTOR: 'Beverage director',
+  OWNER: 'Owner',
+  ADMIN: 'Admin',
+}
+
+export function roleLabel(role: Role) {
+  return ROLE_LABEL[role]
 }

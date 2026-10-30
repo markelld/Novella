@@ -1,6 +1,6 @@
 # Role checks shared by fields, types and resolvers.
 #   :staff   → any signed-in, active user
-#   :manager → managers only
+#   :manager → head bartender and up (User::MANAGER_ROLES)
 module Access
   LEVELS = %i[public staff manager].freeze
 

@@ -14,13 +14,13 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
-    "\n  query Me {\n    me {\n      id\n      name\n      emailAddress\n      role\n      initials\n      mustChangePassword\n    }\n  }\n": typeof types.MeDocument,
+    "\n  query Me {\n    me {\n      id\n      name\n      emailAddress\n      role\n      initials\n      mustChangePassword\n      assignableRoles\n    }\n  }\n": typeof types.MeDocument,
     "\n  mutation SignOut {\n    signOut {\n      success\n    }\n  }\n": typeof types.SignOutDocument,
     "\n  query Batches {\n    batches: recipes(kind: BATCH) {\n      ...BatchListItem\n    }\n    preps: recipes(kind: PREP) {\n      ...BatchListItem\n    }\n  }\n\n  fragment BatchListItem on Recipe {\n    id\n    slug\n    name\n    status\n    builds {\n      id\n      yieldCount\n    }\n    usedIn {\n      id\n      name\n    }\n  }\n": typeof types.BatchesDocument,
     "\n  query Book($search: String, $includeRetired: Boolean) {\n    cocktails: recipes(kind: COCKTAIL, search: $search, includeRetired: $includeRetired) {\n      id\n      slug\n      name\n      section\n      status\n      baseSpirit\n      description\n      priceCents\n      onMenu\n      defaultBuild {\n        id\n        style\n        glass\n        ice\n        volumeOz\n      }\n    }\n    batches: recipes(kind: BATCH) {\n      id\n      slug\n      name\n    }\n  }\n": typeof types.BookDocument,
     "\n  mutation SignIn($emailAddress: String!, $password: String!, $rememberMe: Boolean) {\n    signIn(emailAddress: $emailAddress, password: $password, rememberMe: $rememberMe) {\n      user {\n        id\n        mustChangePassword\n      }\n      errors {\n        field\n        message\n      }\n    }\n  }\n": typeof types.SignInDocument,
     "\n  mutation ChangePassword($currentPassword: String!, $newPassword: String!) {\n    changePassword(currentPassword: $currentPassword, newPassword: $newPassword) {\n      user {\n        id\n        mustChangePassword\n      }\n      errors {\n        field\n        message\n      }\n    }\n  }\n": typeof types.ChangePasswordDocument,
-    "\n  query Staff {\n    users {\n      id\n      name\n      emailAddress\n      role\n      active\n      mustChangePassword\n    }\n  }\n": typeof types.StaffDocument,
+    "\n  query Staff {\n    users {\n      id\n      name\n      emailAddress\n      role\n      active\n      mustChangePassword\n      manageable\n    }\n  }\n": typeof types.StaffDocument,
     "\n  mutation CreateUser($input: CreateUserInput!) {\n    createUser(input: $input) {\n      user {\n        id\n      }\n      errors {\n        field\n        message\n      }\n    }\n  }\n": typeof types.CreateUserDocument,
     "\n  mutation UpdateUser($id: ID!, $input: UpdateUserInput!) {\n    updateUser(id: $id, input: $input) {\n      user {\n        id\n        role\n        active\n      }\n      errors {\n        field\n        message\n      }\n    }\n  }\n": typeof types.UpdateUserDocument,
     "\n  query Count($id: ID!) {\n    count(id: $id) {\n      id\n      label\n      status\n      entries {\n        id\n        previous\n        quantity\n        item {\n          id\n          name\n          category\n          location\n          unit\n          par\n        }\n      }\n    }\n  }\n": typeof types.CountDocument,
@@ -44,13 +44,13 @@ type Documents = {
     "\n  query RecipeStaff($slug: String!) {\n    recipe(slug: $slug) {\n      id\n      updatedAt\n      updatedBy {\n        id\n        name\n      }\n      inventoryItems {\n        id\n        name\n        location\n      }\n      inventoryItem {\n        id\n        par\n        onHand\n        unit\n      }\n      batchLogs(limit: 8) {\n        id\n        label\n        cocktails\n        multiplier\n        note\n        createdAt\n        user {\n          id\n          name\n          initials\n        }\n      }\n    }\n  }\n": typeof types.RecipeStaffDocument,
 };
 const documents: Documents = {
-    "\n  query Me {\n    me {\n      id\n      name\n      emailAddress\n      role\n      initials\n      mustChangePassword\n    }\n  }\n": types.MeDocument,
+    "\n  query Me {\n    me {\n      id\n      name\n      emailAddress\n      role\n      initials\n      mustChangePassword\n      assignableRoles\n    }\n  }\n": types.MeDocument,
     "\n  mutation SignOut {\n    signOut {\n      success\n    }\n  }\n": types.SignOutDocument,
     "\n  query Batches {\n    batches: recipes(kind: BATCH) {\n      ...BatchListItem\n    }\n    preps: recipes(kind: PREP) {\n      ...BatchListItem\n    }\n  }\n\n  fragment BatchListItem on Recipe {\n    id\n    slug\n    name\n    status\n    builds {\n      id\n      yieldCount\n    }\n    usedIn {\n      id\n      name\n    }\n  }\n": types.BatchesDocument,
     "\n  query Book($search: String, $includeRetired: Boolean) {\n    cocktails: recipes(kind: COCKTAIL, search: $search, includeRetired: $includeRetired) {\n      id\n      slug\n      name\n      section\n      status\n      baseSpirit\n      description\n      priceCents\n      onMenu\n      defaultBuild {\n        id\n        style\n        glass\n        ice\n        volumeOz\n      }\n    }\n    batches: recipes(kind: BATCH) {\n      id\n      slug\n      name\n    }\n  }\n": types.BookDocument,
     "\n  mutation SignIn($emailAddress: String!, $password: String!, $rememberMe: Boolean) {\n    signIn(emailAddress: $emailAddress, password: $password, rememberMe: $rememberMe) {\n      user {\n        id\n        mustChangePassword\n      }\n      errors {\n        field\n        message\n      }\n    }\n  }\n": types.SignInDocument,
     "\n  mutation ChangePassword($currentPassword: String!, $newPassword: String!) {\n    changePassword(currentPassword: $currentPassword, newPassword: $newPassword) {\n      user {\n        id\n        mustChangePassword\n      }\n      errors {\n        field\n        message\n      }\n    }\n  }\n": types.ChangePasswordDocument,
-    "\n  query Staff {\n    users {\n      id\n      name\n      emailAddress\n      role\n      active\n      mustChangePassword\n    }\n  }\n": types.StaffDocument,
+    "\n  query Staff {\n    users {\n      id\n      name\n      emailAddress\n      role\n      active\n      mustChangePassword\n      manageable\n    }\n  }\n": types.StaffDocument,
     "\n  mutation CreateUser($input: CreateUserInput!) {\n    createUser(input: $input) {\n      user {\n        id\n      }\n      errors {\n        field\n        message\n      }\n    }\n  }\n": types.CreateUserDocument,
     "\n  mutation UpdateUser($id: ID!, $input: UpdateUserInput!) {\n    updateUser(id: $id, input: $input) {\n      user {\n        id\n        role\n        active\n      }\n      errors {\n        field\n        message\n      }\n    }\n  }\n": types.UpdateUserDocument,
     "\n  query Count($id: ID!) {\n    count(id: $id) {\n      id\n      label\n      status\n      entries {\n        id\n        previous\n        quantity\n        item {\n          id\n          name\n          category\n          location\n          unit\n          par\n        }\n      }\n    }\n  }\n": types.CountDocument,
@@ -91,7 +91,7 @@ export function graphql(source: string): unknown;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n  query Me {\n    me {\n      id\n      name\n      emailAddress\n      role\n      initials\n      mustChangePassword\n    }\n  }\n"): (typeof documents)["\n  query Me {\n    me {\n      id\n      name\n      emailAddress\n      role\n      initials\n      mustChangePassword\n    }\n  }\n"];
+export function graphql(source: "\n  query Me {\n    me {\n      id\n      name\n      emailAddress\n      role\n      initials\n      mustChangePassword\n      assignableRoles\n    }\n  }\n"): (typeof documents)["\n  query Me {\n    me {\n      id\n      name\n      emailAddress\n      role\n      initials\n      mustChangePassword\n      assignableRoles\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
@@ -115,7 +115,7 @@ export function graphql(source: "\n  mutation ChangePassword($currentPassword: S
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n  query Staff {\n    users {\n      id\n      name\n      emailAddress\n      role\n      active\n      mustChangePassword\n    }\n  }\n"): (typeof documents)["\n  query Staff {\n    users {\n      id\n      name\n      emailAddress\n      role\n      active\n      mustChangePassword\n    }\n  }\n"];
+export function graphql(source: "\n  query Staff {\n    users {\n      id\n      name\n      emailAddress\n      role\n      active\n      mustChangePassword\n      manageable\n    }\n  }\n"): (typeof documents)["\n  query Staff {\n    users {\n      id\n      name\n      emailAddress\n      role\n      active\n      mustChangePassword\n      manageable\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

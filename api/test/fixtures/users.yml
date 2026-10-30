@@ -1,10 +1,28 @@
 <% password_digest = BCrypt::Password.create("password123", cost: BCrypt::Engine::MIN_COST) %>
 
-manager:
-  name: Marta Manager
-  email_address: marta@example.com
+admin:
+  name: Ada Admin
+  email_address: ada@example.com
   password_digest: <%= password_digest %>
-  role: manager
+  role: admin
+
+owner:
+  name: Olive Owner
+  email_address: olive@example.com
+  password_digest: <%= password_digest %>
+  role: owner
+
+director:
+  name: Dina Director
+  email_address: dina@example.com
+  password_digest: <%= password_digest %>
+  role: beverage_director
+
+head_bartender:
+  name: Hal Head
+  email_address: hal@example.com
+  password_digest: <%= password_digest %>
+  role: head_bartender
 
 bartender:
   name: Ben Bartender

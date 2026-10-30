@@ -15,6 +15,7 @@ const StaffDocument = graphql(`
       role
       active
       mustChangePassword
+      manageable
     }
   }
 `)
@@ -49,7 +50,7 @@ const UpdateUserMutation = graphql(`
   }
 `)
 
-/** Managers: staff list, add staff, deactivate. */
+/** Head bartender and up: staff list, add staff, change roles, deactivate. Only people below you can be changed. */
 export function StaffSection() {
   const { me } = useMe()
   const { data, loading } = useQuery(StaffDocument)
@@ -57,11 +58,16 @@ export function StaffSection() {
   const [adding, setAdding] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const setActive = async (id: string, name: string, active: boolean) => {
-    if (!active && !window.confirm(`Deactivate ${name}? They're signed out everywhere and can't sign in.`)) return
+  const assignable = me?.assignableRoles ?? []
+
+  const update = async (id: string, input: { active?: boolean; role?: Role }) => {
     setError(null)
-    const result = (await updateUser({ variables: { id, input: { active } } })).data?.updateUser
+    const result = (await updateUser({ variables: { id, input } })).data?.updateUser
     if (result?.errors.length) setError(result.errors[0].message)
+  }
+  const setActive = (id: string, name: string, active: boolean) => {
+    if (!active && !window.confirm(`Deactivate ${name}? They're signed out everywhere and can't sign in.`)) return
+    void update(id, { active })
   }
 
   return (
@@ -89,10 +95,25 @@ export function StaffSection() {
                 <p className="truncate text-sm text-muted">{user.emailAddress}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <Badge>{roleLabel(user.role)}</Badge>
+                {user.manageable ? (
+                  <select
+                    aria-label={`${user.name}'s role`}
+                    value={user.role}
+                    onChange={(e) => void update(user.id, { role: e.target.value as Role })}
+                    className="min-h-11 rounded-[10px] border border-line bg-bg px-3 text-sm"
+                  >
+                    {assignable.map((role) => (
+                      <option key={role} value={role}>
+                        {roleLabel(role)}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <Badge>{roleLabel(user.role)}</Badge>
+                )}
                 {!user.active && <Badge tone="warn">Deactivated</Badge>}
                 {user.active && user.mustChangePassword && <Badge>Temp password</Badge>}
-                {user.id !== me?.id && (
+                {user.manageable && (
                   <Button variant="ghost" size="sm" onClick={() => setActive(user.id, user.name, !user.active)}>
                     {user.active ? 'Deactivate' : 'Reactivate'}
                   </Button>
@@ -104,13 +125,13 @@ export function StaffSection() {
       )}
 
       <Sheet open={adding} onClose={() => setAdding(false)} title="Add staff">
-        {adding && <AddStaffForm onDone={() => setAdding(false)} />}
+        {adding && <AddStaffForm roles={assignable} onDone={() => setAdding(false)} />}
       </Sheet>
     </section>
   )
 }
 
-function AddStaffForm({ onDone }: { onDone: () => void }) {
+function AddStaffForm({ roles, onDone }: { roles: Role[]; onDone: () => void }) {
   const [createUser, { loading }] = useMutation(CreateUserMutation, { refetchQueries: ['Staff'] })
   const [errors, setErrors] = useState<Record<string, string>>({})
 
@@ -153,8 +174,11 @@ function AddStaffForm({ onDone }: { onDone: () => void }) {
         error={errors.password}
       />
       <Select label="Role" name="role" defaultValue="BARTENDER">
-        <option value="BARTENDER">Bartender</option>
-        <option value="MANAGER">Manager</option>
+        {roles.map((role) => (
+          <option key={role} value={role}>
+            {roleLabel(role)}
+          </option>
+        ))}
       </Select>
       <Button type="submit" disabled={loading}>
         {loading ? 'Adding…' : 'Add staff'}

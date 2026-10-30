@@ -446,8 +446,11 @@ type RetireRecipePayload {
 }
 
 enum Role {
+  ADMIN
   BARTENDER
-  MANAGER
+  BEVERAGE_DIRECTOR
+  HEAD_BARTENDER
+  OWNER
 }
 
 """
@@ -544,9 +547,19 @@ type UpdateUserPayload {
 
 type User {
   active: Boolean!
+
+  """
+  Roles this person can give out when adding or changing staff, lowest first.
+  """
+  assignableRoles: [Role!]!
   emailAddress: String!
   id: ID!
   initials: String!
+
+  """
+  Whether the signed-in user can change this person's role or deactivate them.
+  """
+  manageable: Boolean!
   mustChangePassword: Boolean!
   name: String!
   role: Role!

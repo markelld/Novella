@@ -2,13 +2,18 @@
 MenuSeed.load
 
 if Rails.env.development?
-  {
-    "manager@novela.test" => { name: "Dev Manager", role: "manager" },
+  User.where(email_address: "manager@novela.test").update_all(active: false) # pre-roles dev login; keeps its counts
+  dev_logins = {
+    "admin@novela.test" => { name: "Dev Admin", role: "admin" },
+    "owner@novela.test" => { name: "Dev Owner", role: "owner" },
+    "director@novela.test" => { name: "Dev Director", role: "beverage_director" },
+    "head@novela.test" => { name: "Dev Head Bartender", role: "head_bartender" },
     "bartender@novela.test" => { name: "Dev Bartender", role: "bartender" }
-  }.each do |email, attrs|
+  }
+  dev_logins.each do |email, attrs|
     User.find_or_create_by!(email_address: email) do |user|
       user.assign_attributes(attrs.merge(password: "novela-dev"))
     end
   end
-  puts "Dev logins: manager@novela.test / bartender@novela.test (password: novela-dev)"
+  puts "Dev logins: #{dev_logins.keys.join(', ')} (password: novela-dev)"
 end

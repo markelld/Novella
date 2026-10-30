@@ -49,7 +49,7 @@ class CountsTest < ActiveSupport::TestCase
   end
 
   test "startCount resumes the open count for that location, whoever started it" do
-    first = start("Back bar", user: users(:manager))
+    first = start("Back bar", user: users(:head_bartender))
     again = start("Back bar")
     assert again["resumed"]
     assert_equal first.dig("count", "id"), again.dig("count", "id")
@@ -57,14 +57,14 @@ class CountsTest < ActiveSupport::TestCase
   end
 
   test "a full count can't start while a location count is open" do
-    start("Back bar", user: users(:manager))
+    start("Back bar", user: users(:head_bartender))
     result = start(nil)
     assert_nil result["count"]
-    assert_equal "A Back bar count is open (started by Marta Manager). Finish or submit it first.", result.dig("errors", 0, "message")
+    assert_equal "A Back bar count is open (started by Hal Head). Finish or submit it first.", result.dig("errors", 0, "message")
   end
 
   test "a location count can't start while a full count is open" do
-    start(nil, user: users(:manager))
+    start(nil, user: users(:head_bartender))
     result = start("Well")
     assert_nil result["count"]
     assert_match "A full count is open", result.dig("errors", 0, "message")
