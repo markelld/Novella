@@ -3,6 +3,8 @@ module Types
     field :sign_in, mutation: Mutations::SignIn
     field :sign_out, mutation: Mutations::SignOut
     field :change_password, mutation: Mutations::ChangePassword, access: :staff
+    field :request_password_reset, mutation: Mutations::RequestPasswordReset
+    field :reset_password, mutation: Mutations::ResetPassword
 
     field :create_inventory_item, mutation: Mutations::CreateInventoryItem, access: :manager
     field :update_inventory_item, mutation: Mutations::UpdateInventoryItem, access: :manager

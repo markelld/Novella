@@ -18,6 +18,8 @@ export const router = createBrowserRouter([
       { path: 'recipes/:slug', element: <RecipePage /> },
       { path: 'batches', element: <BatchesPage /> },
       { path: 'sign-in', element: <SignInPage /> },
+      { path: 'forgot-password', lazy: lazyPage(() => import('./routes/ForgotPasswordPage')) },
+      { path: 'reset-password', lazy: lazyPage(() => import('./routes/ResetPasswordPage')) },
       {
         element: <RequireStaff />,
         children: [

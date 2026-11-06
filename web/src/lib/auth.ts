@@ -53,6 +53,8 @@ export function useSignOut() {
 }
 
 export function signInPath(next: string) {
+  // Nothing to come back to, and a reset link's token shouldn't travel in another URL.
+  if (/^\/(forgot|reset)-password/.test(next)) return '/sign-in'
   return `/sign-in?next=${encodeURIComponent(next)}`
 }
 

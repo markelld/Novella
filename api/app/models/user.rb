@@ -1,5 +1,5 @@
 class User < ApplicationRecord
-  has_secure_password
+  has_secure_password reset_token: { expires_in: 30.minutes }
   has_many :sessions, dependent: :destroy
   has_many :counts, dependent: :restrict_with_error
   has_many :batch_logs, dependent: :restrict_with_error
@@ -24,6 +24,16 @@ class User < ApplicationRecord
   after_update_commit -> { sessions.destroy_all }, if: -> { saved_change_to_active?(to: false) }
 
   def staff? = active?
+
+  # Sets a password the person chose. has_secure_password quietly ignores "", which
+  # would otherwise look like success and clear must_change_password.
+  def choose_password(new_password)
+    if new_password.empty?
+      errors.add(:password, :too_short, count: 8)
+      return false
+    end
+    update(password: new_password, must_change_password: false)
+  end
 
   def manager? = role.in?(MANAGER_ROLES)
 

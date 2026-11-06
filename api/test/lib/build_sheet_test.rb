@@ -30,9 +30,16 @@ class BuildSheetTest < ActiveSupport::TestCase
     assert_equal "prep", recipe("negroni-dilution-mix")["kind"]
   end
 
-  test "LATER is in development, unwritten call classics need a spec, the menu sets on_menu" do
+  test "drinks without a written spec are left out and reported" do
+    recipes = @sheet.to_h["recipes"]
+    assert_nil recipes.find { it["slug"] == "manhattan" }
+    assert_equal 1, recipes.count { it["name"] == "Negroni" }
+    assert recipes.all? { it["builds"].any? { |build| build["lines"].any? } }
+    assert_includes @sheet.skipped, "Manhattan: no written spec in the doc."
+  end
+
+  test "LATER is in development, the menu sets on_menu" do
     assert_equal "in_development", recipe("tea")["status"]
-    assert_equal [ "call", "needs_spec", [] ], recipe("negroni-call").values_at("section", "status", "builds")
     on_menu = @sheet.to_h["recipes"].select { it["on_menu"] }.map { it["slug"] }
     assert_equal %w[paw-paw-verdita white-guava-tom-kha lulo-margarita], on_menu
   end

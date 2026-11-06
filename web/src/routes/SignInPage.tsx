@@ -1,6 +1,6 @@
 import { useApolloClient, useMutation } from '@apollo/client/react'
 import { useState, type FormEvent } from 'react'
-import { Navigate, useSearchParams } from 'react-router'
+import { Link, Navigate, useSearchParams } from 'react-router'
 import { Logo } from '../components/Logo'
 import { Button, Card, Checkbox, FormError, Input, Loading } from '../components/ui'
 import { graphql } from '../gql'
@@ -102,6 +102,11 @@ function SignInForm() {
       <Button type="submit" size="lg" disabled={loading}>
         {loading ? 'Signing in…' : 'Sign in'}
       </Button>
+      <p className="text-center text-sm">
+        <Link to="/forgot-password" className="underline">
+          Forgot your password?
+        </Link>
+      </p>
       <p className="text-center text-sm text-muted">New here? Ask your head bartender to set up your account.</p>
     </form>
   )

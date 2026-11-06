@@ -201,7 +201,6 @@ class BuildSheet
       batches: recipes.count { it["kind"] == "batch" },
       preps: recipes.count { it["kind"] == "prep" },
       builds: recipes.sum { it["builds"].size },
-      needs_spec: recipes.count { it["status"] == "needs_spec" },
       on_menu: recipes.select { it["on_menu"] }.map { it["name"] }
     }
   end
@@ -238,7 +237,8 @@ class BuildSheet
 
     def parse_drink(title, text, context)
       if title.match?(/without a written spec/i)
-        bullets(text).each { add_needs_spec(it) }
+        # Nothing to pour from yet, so these stay out of the app until the doc has a spec.
+        bullets(text).each { @skipped << "#{it}: no written spec in the doc." }
         return
       end
 
@@ -378,12 +378,6 @@ class BuildSheet
       "built" if instructions.present?
     end
 
-    def add_needs_spec(name)
-      slug = name.parameterize
-      slug = "#{slug}-call" if @drinks.key?(slug)
-      @drinks[slug] = { "slug" => slug, "name" => name, "kind" => "cocktail", "section" => "call", "status" => "needs_spec", "builds" => [] }
-    end
-
     # Service · Draft · Full, so "first build" is the right fallback everywhere.
     def finish_cocktail(drink)
       order = %w[service draft full]
@@ -392,7 +386,7 @@ class BuildSheet
       full_volume = drink["builds"].find { it["kind"] == "full" }&.dig("volume_oz")
       drink["builds"].each { it["volume_oz"] ||= full_volume if full_volume }
       drink["on_menu"] = @menu.any? { drink["name"].casecmp?(it) }
-      unless drink["status"] == "needs_spec" || drink["builds"].any? { it["kind"] == "service" } || drink["section"] == "call"
+      unless drink["builds"].any? { it["kind"] == "service" } || drink["section"] == "call"
         @skipped << "#{drink['name']}: no service build in the doc."
       end
       drink.slice("slug", "name", "kind", "section", "status", "on_menu", "base_spirit", "description", "price_cents", "builds").compact

@@ -19,7 +19,7 @@ class MenuSeedTest < ActiveSupport::TestCase
     before = counts
     MenuSeed.load(io: StringIO.new)
     assert_equal before, counts
-    assert_operator Recipe.count, :>, 40
+    assert_operator Recipe.count, :>, 30
   end
 
   test "re-seeding keeps managers' par, on hand, location and vendor" do

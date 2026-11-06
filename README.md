@@ -67,6 +67,7 @@ Re-seeding is safe to repeat:
 
 - Recipes are matched by slug, and their builds are replaced.
 - Inventory items are matched by name and only ever created. A manager's par, on hand, location and vendor are never overwritten.
+- Drinks the doc lists without a written spec aren't added. `menu:convert` lists them. Write the spec in the doc and they come in with the next convert.
 - Recipes and items from the old sample data (`sample-` slugs, `Sample ` names) are removed.
 - At the end, the seed lists any recipe line it couldn't match to an inventory item by name, so you can fix the names.
 
@@ -104,6 +105,10 @@ cd web && npm run typecheck && npm run lint && npm test
 - Sign-in is rate-limited to 10 attempts per IP + email every 3 minutes (`RATE_LIMITED`).
 - There's no public sign-up. Staff are added in the app (Account → Staff) with a temporary password, and the new person must choose their own on first sign-in.
 - Deactivating someone ends all of their sessions.
+- Forgot your password? "Forgot your password?" on Sign in emails a link that works once, for 30 minutes. Using it signs that person out everywhere.
+  - The page answers the same whether or not the email has an account, so it can't reveal who works here.
+  - Each address gets at most 3 reset emails an hour. Deactivated people get none.
+  - In development, emails are written to `api/tmp/mails/<address>` instead of being sent. Open the file to get the link.
 - `/graphql` only accepts JSON `POST`s.
 
 ## Staff roles
@@ -134,6 +139,18 @@ bin/rails staff:create EMAIL=you@example.com NAME="Your Name"   # ROLE=admin by 
 ```
 
 It prints a temporary password, and you choose your own on first sign-in. Add everyone else in the app.
+
+## Going live
+
+Password reset emails need these set on the server:
+
+| Variable | What it is |
+|---|---|
+| `WEB_URL` | The web app's address, e.g. `https://book.barnovela.com`, with no trailing slash. Reset links point here. |
+| `MAIL_FROM` | Who emails come from, e.g. `Bar Novela <no-reply@barnovela.com>`. |
+| `SMTP_ADDRESS`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | From your email provider. `SMTP_PORT` defaults to 587. |
+
+Emails go through the background queue, so Solid Queue has to be running (`SOLID_QUEUE_IN_PUMA=1` runs it inside the web server).
 
 ## Counts
 

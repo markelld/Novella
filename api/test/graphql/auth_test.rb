@@ -37,6 +37,14 @@ class AuthTest < ActiveSupport::TestCase
     assert_error_code "UNAUTHENTICATED", execute(CHANGE_PASSWORD, variables: { current: "x", new: "y" })
   end
 
+  test "changePassword can't clear a temporary password with a blank one" do
+    ben = users(:bartender)
+    ben.update!(must_change_password: true)
+    result = execute(CHANGE_PASSWORD, user: ben, variables: { current: "password123", new: "" }).dig("data", "changePassword")
+    assert_equal "newPassword", result.dig("errors", 0, "field")
+    assert ben.reload.must_change_password?
+  end
+
   test "changePassword rejects a wrong current password" do
     result = execute(CHANGE_PASSWORD, user: users(:bartender), variables: { current: "nope", new: "newpassword1" })
     assert_equal "currentPassword", result.dig("data", "changePassword", "errors", 0, "field")

@@ -31,5 +31,9 @@ module Api
 
     # The API authenticates with a signed session cookie, so put cookies back.
     config.middleware.use ActionDispatch::Cookies
+
+    # Links in emails point at the web app, not this API.
+    config.x.web_url = "http://localhost:5173"
+    config.x.mail_from = "Bar Novela <no-reply@novela.test>"
   end
 end

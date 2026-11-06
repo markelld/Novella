@@ -11,7 +11,7 @@ module Mutations
         return { user: nil, errors: user_error("Current password is incorrect.", field: "currentPassword") }
       end
 
-      if user.update(password: new_password, must_change_password: false)
+      if user.choose_password(new_password)
         # Sign out every other device; keep this one.
         user.sessions.where.not(id: context[:current_session]&.id).destroy_all
         { user: user, errors: [] }
