@@ -48,14 +48,14 @@ Rails.application.configure do
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
   config.active_job.queue_adapter = :solid_queue
-  config.solid_queue.connects_to = { database: { writing: :queue } }
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
   # config.action_mailer.raise_delivery_errors = false
 
-  # Password reset emails. See "Going live" in the README.
-  config.x.web_url = ENV["WEB_URL"]
+  # Password reset emails. See "Deploying" in the README.
+  # Render sets RENDER_EXTERNAL_URL; WEB_URL wins once there's a custom domain.
+  config.x.web_url = ENV["WEB_URL"].presence || ENV["RENDER_EXTERNAL_URL"]
   config.x.mail_from = ENV["MAIL_FROM"]
   config.action_mailer.smtp_settings = {
     address: ENV["SMTP_ADDRESS"],

@@ -140,17 +140,45 @@ bin/rails staff:create EMAIL=you@example.com NAME="Your Name"   # ROLE=admin by 
 
 It prints a temporary password, and you choose your own on first sign-in. Add everyone else in the app.
 
-## Going live
+## Deploying (Render)
 
-Password reset emails need these set on the server:
+Production is one Docker image (`Dockerfile`): Rails serves the API and the built web app from one address, with one Postgres database. Background jobs (password emails) run inside the web server. `render.yaml` describes the whole setup.
 
-| Variable | What it is |
-|---|---|
-| `WEB_URL` | The web app's address, e.g. `https://book.barnovela.com`, with no trailing slash. Reset links point here. |
-| `MAIL_FROM` | Who emails come from, e.g. `Bar Novela <no-reply@barnovela.com>`. |
-| `SMTP_ADDRESS`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | From your email provider. `SMTP_PORT` defaults to 587. |
+### First deploy
 
-Emails go through the background queue, so Solid Queue has to be running (`SOLID_QUEUE_IN_PUMA=1` runs it inside the web server).
+1. Push this repo to GitHub.
+2. In Render: **New → Blueprint**, pick the repo. It creates the `bar-novela` web service and the `bar-novela-db` database (Ohio; change `region` in `render.yaml` first if the bar is elsewhere).
+3. Fill in the variables it asks for:
+
+   | Variable | What it is |
+   |---|---|
+   | `MAIL_FROM` | Who emails come from, e.g. `Bar Novela <no-reply@barnovela.com>`. |
+   | `SMTP_ADDRESS`, `SMTP_USERNAME`, `SMTP_PASSWORD` | From your email provider (Postmark, Resend, …). Port is 587 unless you set `SMTP_PORT`. |
+   | `WEB_URL` | Leave blank until you add your own domain, then set it, e.g. `https://book.barnovela.com` (no trailing slash). Reset links point here. |
+
+   `DATABASE_URL` and `SECRET_KEY_BASE` are filled in automatically.
+4. The first boot creates the tables and loads the menu (`db:prepare`). Every later deploy just runs new migrations.
+5. Make your account from the service's **Shell** tab:
+
+   ```bash
+   bin/rails staff:create EMAIL=you@example.com NAME="Your Name"
+   ```
+
+   Sign in with the temporary password it prints, choose your own, then add everyone else in the app.
+
+Each push to `main` deploys again. To reload the menu after `docs/build-sheet.md` changes, commit the new `menu.json` (`bin/rails menu:convert`), let it deploy, then run `bin/rails db:seed` in the Shell.
+
+### Custom domain
+
+Add it under the web service's **Settings → Custom Domains**, point your DNS where Render says, then set `WEB_URL` to it.
+
+### Trying the production image locally
+
+```bash
+docker build -t bar-novela .
+docker run -p 3001:3000 -e DATABASE_URL=postgres://you@host.docker.internal:5432/novela_dockertest \
+  -e SECRET_KEY_BASE=$(openssl rand -hex 64) bar-novela
+```
 
 ## Counts
 

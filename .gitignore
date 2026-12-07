@@ -18,3 +18,6 @@
 /web/dist
 /web/*.local
 /web/coverage
+
+# Production build output (see Dockerfile)
+/api/app/views/web_app/

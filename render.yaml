@@ -1,0 +1,39 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# New → Blueprint in the Render dashboard, pick this repo, and fill in the
+# variables marked sync: false. See "Deploying" in the README.
+databases:
+  - name: bar-novela-db
+    plan: basic-256mb
+    region: ohio
+    databaseName: novela_production
+    user: novela
+    postgresMajorVersion: "17"
+
+services:
+  - type: web
+    name: bar-novela
+    runtime: docker
+    plan: starter
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bar-novela-db
+          property: connectionString
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: SOLID_QUEUE_IN_PUMA
+        value: "1"
+      # Password reset emails. WEB_URL is only needed once you add your own domain.
+      - key: WEB_URL
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: SMTP_ADDRESS
+        sync: false
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
