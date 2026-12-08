@@ -210,7 +210,7 @@ function ItemCounter({
   onBack: () => void
   onSave: (quantity: number) => void
 }) {
-  // Start from the last saved count, else what was on hand.
+  // Start from the last saved count, else what was in stock.
   const [quantity, setQuantity] = useState(entry.quantity ?? entry.previous ?? 0)
   const [typing, setTyping] = useState(false)
   const unit = UNIT_LABEL[entry.item.unit]
@@ -360,7 +360,7 @@ function Review({
         <Eyebrow className="mb-2">Count · {count.label} · review</Eyebrow>
         <h1 className="type-display text-[44px]">Check &amp; submit</h1>
         <p className="mt-2 text-muted">
-          {count.entries.length - uncounted.length} of {count.entries.length} counted. Submitting sets on hand for every counted item;
+          {count.entries.length - uncounted.length} of {count.entries.length} counted. Submitting sets what's in stock for every counted item;
           uncounted items keep their current number.
         </p>
       </div>

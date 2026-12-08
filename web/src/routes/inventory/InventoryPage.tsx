@@ -181,7 +181,7 @@ function PhoneList({ items, onEdit }: { items: Item[]; onEdit?: (item: Item) => 
             </span>
             <span className="shrink-0 text-right">
               <span className="type-display block text-[26px]">{formatCount(item.onHand)}</span>
-              <span className="block text-xs text-muted">{UNIT_LABEL[item.unit]}</span>
+              <span className="block text-xs text-muted">{UNIT_LABEL[item.unit]} in stock</span>
             </span>
           </>
         )
@@ -207,8 +207,8 @@ function DesktopTable({ items, onEdit }: { items: Item[]; onEdit?: (item: Item) 
       <table className="w-full min-w-[760px] text-left">
         <thead className="bg-surface">
           <tr className="eyebrow">
-            {['Item', 'Category', 'On hand', 'Par', 'Location', 'Status', 'Vendor'].map((heading) => (
-              <th key={heading} scope="col" className={cn('px-4 py-3 font-bold', ['On hand', 'Par'].includes(heading) && 'text-right')}>
+            {['Item', 'Category', 'In stock', 'Par', 'Location', 'Status', 'Vendor'].map((heading) => (
+              <th key={heading} scope="col" className={cn('px-4 py-3 font-bold', ['In stock', 'Par'].includes(heading) && 'text-right')}>
                 {heading}
               </th>
             ))}

@@ -53,7 +53,7 @@ export default function OrderSheetPage() {
                   <thead className="bg-surface">
                     <tr className="eyebrow">
                       <th scope="col" className="px-4 py-3">Item</th>
-                      <th scope="col" className="px-4 py-3 text-right">On hand</th>
+                      <th scope="col" className="px-4 py-3 text-right">In stock</th>
                       <th scope="col" className="px-4 py-3 text-right">Par</th>
                       <th scope="col" className="px-4 py-3 text-right">Order</th>
                     </tr>
