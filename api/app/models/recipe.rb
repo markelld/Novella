@@ -12,6 +12,7 @@ class Recipe < ApplicationRecord
   has_one :inventory_item, -> { where(archived: false) }, inverse_of: :recipe
   has_many :stocked_items, class_name: "InventoryItem", dependent: :nullify
   has_many :batch_logs, -> { order(created_at: :desc) }, dependent: :destroy
+  has_one_attached :photo
 
   accepts_nested_attributes_for :builds, allow_destroy: true
 

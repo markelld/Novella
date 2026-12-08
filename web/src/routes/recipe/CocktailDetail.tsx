@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Icon } from '../../components/Icon'
-import { Badge, Button, ButtonLink, EmptyState, MetaStrip, PhotoPlaceholder, SectionHeading, Segmented, SpecRow } from '../../components/ui'
+import { Badge, Button, ButtonLink, EmptyState, MetaStrip, SectionHeading, Segmented, SpecRow } from '../../components/ui'
 import type { BuildKind } from '../../gql/graphql'
 import { useMe } from '../../lib/auth'
 import { BUILD_HINT, BUILD_TOGGLE_LABEL, COCKTAIL_BUILD_ORDER, formatPrice, SECTION_LABEL, SECTION_SINGULAR, STATUS_BADGE, STYLE_LABEL } from '../../lib/labels'
 import { formatAmount, formatFraction } from '../../lib/units'
 import { Breadcrumb, InventoryList, LinkList, MethodSteps, NotesBox, RecipeHeader } from './parts'
 import type { Build, Recipe, StaffRecipe } from './queries'
+import { RecipePhoto } from './RecipePhoto'
 
 const DETAILS = [
   ['Glass', 'glass'],
@@ -16,7 +17,7 @@ const DETAILS = [
 ] as const
 
 export function CocktailDetail({ recipe, staff }: { recipe: Recipe; staff: StaffRecipe | null }) {
-  const { isManager } = useMe()
+  const { isManager, addsPhotos } = useMe()
   const builds = COCKTAIL_BUILD_ORDER.flatMap((kind) => recipe.builds.filter((b) => b.kind === kind).slice(0, 1))
   // The API decides the default (the service build when there is one). Always
   // open on it; the last choice isn't remembered.
@@ -142,7 +143,7 @@ export function CocktailDetail({ recipe, staff }: { recipe: Recipe; staff: Staff
         </div>
 
         <aside className="no-print flex flex-col gap-4">
-          <PhotoPlaceholder label="Reference photo" />
+          <RecipePhoto recipe={recipe} canEdit={addsPhotos} />
           <LinkList
             title="Batches & preps used"
             items={recipe.linkedRecipes.map((r) => ({ ...r, meta: r.kind === 'PREP' ? 'Prep' : 'Batch' }))}

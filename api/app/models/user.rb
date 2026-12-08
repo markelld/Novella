@@ -8,6 +8,8 @@ class User < ApplicationRecord
   ROLES = %w[bartender head_bartender beverage_director owner admin].freeze
   # Head bartender and up edit recipes and inventory and manage staff (`access: :manager`).
   MANAGER_ROLES = ROLES.drop(1).freeze
+  # Who adds, replaces and removes recipe reference photos. Not beverage directors.
+  PHOTO_ROLES = %w[bartender head_bartender owner admin].freeze
 
   enum :role, ROLES.index_with(&:itself), validate: true
 
@@ -36,6 +38,7 @@ class User < ApplicationRecord
   end
 
   def manager? = role.in?(MANAGER_ROLES)
+  def adds_photos? = role.in?(PHOTO_ROLES)
 
   def rank = ROLES.index(role)
 

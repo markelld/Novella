@@ -7,6 +7,8 @@ export default defineConfig({
   server: {
     proxy: {
       '/graphql': 'http://localhost:3000',
+      // Recipe photos, served by Active Storage.
+      '/rails': 'http://localhost:3000',
     },
   },
 })

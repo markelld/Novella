@@ -16,6 +16,7 @@ module Types
       description: "The build to show by default: the service build if there is one, otherwise the first build."
     field :used_in, [ Types::RecipeType ], null: false, description: "Recipes whose lines pour from this one."
     field :linked_recipes, [ Types::RecipeType ], null: false, description: "Batches & preps this recipe's lines pour from."
+    field :photo_url, String, description: "The reference photo, or null. A path on this server."
 
     field :inventory_items, [ Types::InventoryItemType ], null: false, access: :staff,
       description: "Pulls from inventory."
@@ -36,6 +37,13 @@ module Types
     def linked_recipes = dataload(Sources::RecipeLinks, :linked, current_user.present?, object.id)
     def inventory_items = dataload(Sources::PullsFromInventory, object.id)
     def inventory_item = dataload_association(:inventory_item)
+    def photo_url
+      attachment = dataload_association(:photo_attachment)
+      return unless attachment
+
+      dataload_association(attachment, :blob)
+      Rails.application.routes.url_helpers.rails_storage_proxy_path(attachment, only_path: true)
+    end
     def updated_by = dataload_association(:updated_by)
     def batch_logs(limit:) = object.batch_logs.limit(limit.clamp(1, 50))
   end

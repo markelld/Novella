@@ -13,6 +13,8 @@ module Types
       description: "Roles this person can give out when adding or changing staff, lowest first."
     field :manageable, Boolean, null: false,
       description: "Whether the signed-in user can change this person's role or deactivate them."
+    field :adds_photos, Boolean, null: false, method: :adds_photos?,
+      description: "Whether this person can add, replace and remove recipe reference photos."
 
     def manageable = context[:current_user].can_manage?(object)
   end

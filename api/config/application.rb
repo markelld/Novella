@@ -32,8 +32,10 @@ module Api
     # The API authenticates with a signed session cookie, so put cookies back.
     config.middleware.use ActionDispatch::Cookies
 
-    # No image uploads, so no image processing (and no libvips in the image).
+    # Recipe photos are resized in the browser before upload, so no image
+    # processing here (and no libvips in the Docker image).
     config.active_storage.variant_processor = :disabled
+    config.x.photo_storage = true
 
     # Links in emails point at the web app, not this API.
     config.x.web_url = "http://localhost:5173"

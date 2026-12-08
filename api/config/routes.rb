@@ -5,5 +5,5 @@ Rails.application.routes.draw do
 
   # In production every other page is the web app; React Router takes it from there.
   root "web_app#show"
-  get "*path", to: "web_app#show", constraints: ->(request) { request.format.html? }
+  get "*path", to: "web_app#show", constraints: ->(request) { request.format.html? && !request.path.start_with?("/rails/") }
 end

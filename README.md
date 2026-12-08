@@ -124,6 +124,8 @@ From lowest to highest: **Bartender**, **Head bartender**, **Beverage director**
 | …beverage directors and owners | | | | ✓ | ✓ |
 | …admins | | | | | ✓ |
 
+Reference photos are the one exception to the ladder: **bartenders, head bartenders, owners and admins** add, replace and remove them, and **beverage directors** don't (`User::PHOTO_ROLES`, `access: :photos`).
+
 - You can only add or change people below you. Owners and admins can also manage their own level.
 - Nobody can change their own role or deactivate themselves.
 - There must always be at least one active owner.
@@ -156,6 +158,8 @@ Production is one Docker image (`Dockerfile`): Rails serves the API and the buil
    | `SMTP_ADDRESS`, `SMTP_USERNAME`, `SMTP_PASSWORD` | From your email provider (Postmark, Resend, …). Port is 587 unless you set `SMTP_PORT`. |
    | `WEB_URL` | Leave blank until you add your own domain, then set it, e.g. `https://book.barnovela.com` (no trailing slash). Reset links point here. |
 
+   | `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Where recipe photos are stored. See [Recipe photos](#recipe-photos). |
+
    `DATABASE_URL` and `SECRET_KEY_BASE` are filled in automatically.
 4. The first boot creates the tables and loads the menu (`db:prepare`). Every later deploy just runs new migrations.
 5. Make your account from the service's **Shell** tab:
@@ -168,6 +172,16 @@ Production is one Docker image (`Dockerfile`): Rails serves the API and the buil
 
 Each push to `main` deploys again. To reload the menu after `docs/build-sheet.md` changes, commit the new `menu.json` (`bin/rails menu:convert`), let it deploy, then run `bin/rails db:seed` in the Shell.
 
+### Recipe photos
+
+Photos are stored in Cloudflare R2, because files saved on the Render server are wiped at every deploy. R2 is free up to 10 GB, with no bandwidth fees.
+
+1. Make a Cloudflare account, open **R2 Object Storage**, and create a bucket (e.g. `bar-novela-photos`). Leave it private: the app serves photos itself.
+2. On the R2 overview page, copy the **S3 API** endpoint, `https://<account id>.r2.cloudflarestorage.com`, without the bucket name on the end. That's `R2_ENDPOINT`. The bucket name is `R2_BUCKET`.
+3. **Manage API tokens → Create API token**, with **Object Read & Write** permission on that bucket only. Copy the Access Key ID and Secret Access Key into `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`. Cloudflare only shows the secret once.
+
+In development, photos are saved in `api/storage/` instead.
+
 ### Custom domain
 
 Add it under the web service's **Settings → Custom Domains**, point your DNS where Render says, then set `WEB_URL` to it.
@@ -179,6 +193,14 @@ docker build -t bar-novela .
 docker run -p 3001:3000 -e DATABASE_URL=postgres://you@host.docker.internal:5432/novela_dockertest \
   -e SECRET_KEY_BASE=$(openssl rand -hex 64) bar-novela
 ```
+
+## Reference photos
+
+Each cocktail can have one reference photo, shown on its recipe page so everyone knows how the drink should look going out.
+
+- Bartenders, head bartenders, owners and admins add, replace and remove it from the recipe page (not beverage directors; see [Staff roles](#staff-roles)). Everyone sees it, including public visitors.
+- The browser shrinks the photo to a JPEG of at most 1600 px before uploading, which also drops the camera's metadata (location included). It goes up as base64 in the `setRecipePhoto` mutation, so `/graphql` stays JSON-only.
+- The API takes JPEG, PNG or WebP, up to 5 MB. Rails serves photos at `/rails/active_storage/...` with a long cache; the storage bucket stays private.
 
 ## Counts
 

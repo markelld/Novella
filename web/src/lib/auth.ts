@@ -13,6 +13,7 @@ export const MeQuery = graphql(`
       initials
       mustChangePassword
       assignableRoles
+      addsPhotos
     }
   }
 `)
@@ -26,6 +27,8 @@ export function useMe() {
     isStaff: !!me,
     /** Head bartender and up: edit recipes and inventory, manage staff below them. */
     isManager: !!me && me.role !== 'BARTENDER',
+    /** Adds, replaces and removes recipe reference photos (everyone but beverage directors). */
+    addsPhotos: !!me?.addsPhotos,
   }
 }
 

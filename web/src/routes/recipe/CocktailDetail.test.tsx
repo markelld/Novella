@@ -49,6 +49,7 @@ const negroni: Recipe = {
   priceCents: 1500,
   onMenu: false,
   shelfLife: null,
+  photoUrl: null,
   defaultBuild: { __typename: 'Build', id: 'service' },
   builds: [
     build('full', 'FULL', [[1.25, 'Letherbee Gin or Yola Mezcal'], [0.5, 'Punt e Mes']], { glass: 'Coupe' }),

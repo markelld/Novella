@@ -17,6 +17,7 @@ export const RecipeDocument = graphql(`
       priceCents
       onMenu
       shelfLife
+      photoUrl
       defaultBuild {
         id
       }

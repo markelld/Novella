@@ -18,6 +18,7 @@ module Types
     field :create_recipe, mutation: Mutations::CreateRecipe, access: :manager
     field :update_recipe, mutation: Mutations::UpdateRecipe, access: :manager
     field :retire_recipe, mutation: Mutations::RetireRecipe, access: :manager
+    field :set_recipe_photo, mutation: Mutations::SetRecipePhoto, access: :photos
 
     field :create_user, mutation: Mutations::CreateUser, access: :manager
     field :update_user, mutation: Mutations::UpdateUser, access: :manager
