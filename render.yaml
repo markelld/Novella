@@ -4,6 +4,10 @@
 databases:
   - name: bar-novela-db
     plan: 0.1c-256mb # $6/month, 256 MB RAM
+    # Storage is billed on top ($0.30/GB). 1 GB is years of recipes and counts,
+    # and Render grows it if it ever fills. It can be raised later, never lowered.
+    diskSizeGB: 1
+    storageAutoscalingEnabled: true
     region: ohio
     databaseName: novela_production
     user: novela
