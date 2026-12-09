@@ -22,8 +22,9 @@
       (function () {
         var pref
         try { pref = localStorage.getItem('novela-theme') } catch (e) {}
-        var theme = pref === 'light' || pref === 'dark' ? pref
-          : window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        // Dark unless someone picked Light, or System on a light-mode device.
+        var theme = pref === 'light' ? 'light'
+          : pref === 'system' && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
         document.documentElement.dataset.theme = theme
         document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#F4EBD7' : '#2A0D0C'
       })()

@@ -2,11 +2,11 @@ import { useThemePreference, type ThemePreference } from '../lib/theme'
 import { Icon, type IconName } from './Icon'
 import { Segmented } from './ui'
 
-const order: ThemePreference[] = ['system', 'light', 'dark']
+const order: ThemePreference[] = ['dark', 'light', 'system']
 const icon: Record<ThemePreference, IconName> = { system: 'monitor', light: 'sun', dark: 'moon' }
 const label: Record<ThemePreference, string> = { system: 'System', light: 'Light', dark: 'Dark' }
 
-/** Header button: cycles System → Light → Dark. */
+/** Header button: cycles Dark → Light → System. */
 export function ThemeToggle() {
   const { preference, setPreference } = useThemePreference()
   const next = order[(order.indexOf(preference) + 1) % order.length]

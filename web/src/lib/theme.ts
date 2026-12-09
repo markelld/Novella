@@ -8,14 +8,17 @@ const STORAGE_KEY = 'novela-theme'
 const THEME_COLOR: Record<Theme, string> = { dark: '#2A0D0C', light: '#F4EBD7' }
 const lightQuery = () => window.matchMedia('(prefers-color-scheme: light)')
 
+/** The site is dark by default. Light, or following the device (System), are opt-in. */
+export const DEFAULT_PREFERENCE: ThemePreference = 'dark'
+
 export function readPreference(): ThemePreference {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
-    if (stored === 'light' || stored === 'dark') return stored
+    if (stored === 'system' || stored === 'light' || stored === 'dark') return stored
   } catch {
-    // Storage can be blocked (private mode); fall back to the system theme.
+    // Storage can be blocked (private mode); fall back to the default.
   }
-  return 'system'
+  return DEFAULT_PREFERENCE
 }
 
 export function resolveTheme(preference: ThemePreference): Theme {
@@ -31,7 +34,7 @@ export function applyTheme(preference: ThemePreference) {
 
 function savePreference(preference: ThemePreference) {
   try {
-    if (preference === 'system') localStorage.removeItem(STORAGE_KEY)
+    if (preference === DEFAULT_PREFERENCE) localStorage.removeItem(STORAGE_KEY)
     else localStorage.setItem(STORAGE_KEY, preference)
   } catch {
     // Not persisted, but still applied for this visit.
