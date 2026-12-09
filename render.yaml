@@ -3,7 +3,7 @@
 # variables marked sync: false. See "Deploying" in the README.
 databases:
   - name: bar-novela-db
-    plan: basic-256mb
+    plan: 0.1c-256mb # $6/month, 256 MB RAM
     region: ohio
     databaseName: novela_production
     user: novela
@@ -13,7 +13,7 @@ services:
   - type: web
     name: bar-novela
     runtime: docker
-    plan: starter
+    plan: 0.5c-512mb # $7/month, 512 MB RAM
     region: ohio
     dockerfilePath: ./Dockerfile
     healthCheckPath: /up
