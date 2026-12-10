@@ -16,6 +16,7 @@ class CountsTest < ActiveSupport::TestCase
     }
   GQL
   SUBMIT = "mutation($countId: ID!) { submitCount(countId: $countId) { count { status submittedAt } errors { message } } }"
+  DISCARD = "mutation($countId: ID!) { discardCount(countId: $countId) { countId errors { message } } }"
 
   setup do
     load_sample_menu
@@ -111,5 +112,39 @@ class CountsTest < ActiveSupport::TestCase
     start("Back bar")
     execute(SUBMIT, user: users(:bartender), variables: { countId: Count.last.id })
     assert_equal false, start("Back bar")["resumed"]
+  end
+
+  test "discardCount deletes an open count and its entries, leaving stock alone" do
+    count_id = start("Back bar").dig("count", "id")
+    entry_id = Count.find(count_id).entries.first.id
+    execute(SAVE, user: users(:bartender), variables: { countId: count_id, entries: [ { countEntryId: entry_id, quantity: 9 } ] })
+
+    result = execute(DISCARD, user: users(:bartender), variables: { countId: count_id }).dig("data", "discardCount")
+    assert_equal({ "countId" => count_id, "errors" => [] }, result)
+    assert_not Count.exists?(count_id)
+    assert_not CountEntry.exists?(entry_id)
+    assert_equal 2, InventoryItem.find_by!(name: "Sample Campari").on_hand
+    assert_equal false, start("Back bar")["resumed"], "the location is free to count again"
+  end
+
+  test "only whoever started a count, or a manager, can delete it" do
+    other = User.create!(name: "Other Bartender", email_address: "other@example.test", role: "bartender", password: "password123")
+    count_id = start("Back bar").dig("count", "id")
+
+    assert_error_code "FORBIDDEN", execute(DISCARD, user: other, variables: { countId: count_id })
+    assert_error_code "UNAUTHENTICATED", execute(DISCARD, variables: { countId: count_id })
+    assert Count.exists?(count_id)
+
+    assert_empty execute(DISCARD, user: users(:head_bartender), variables: { countId: count_id }).dig("data", "discardCount", "errors")
+    assert_not Count.exists?(count_id)
+  end
+
+  test "a submitted count can't be deleted" do
+    count_id = start("Back bar").dig("count", "id")
+    execute(SUBMIT, user: users(:bartender), variables: { countId: count_id })
+
+    message = execute(DISCARD, user: users(:admin), variables: { countId: count_id }).dig("data", "discardCount", "errors", 0, "message")
+    assert_equal "This count was already submitted, so it can't be deleted.", message
+    assert Count.exists?(count_id)
   end
 end

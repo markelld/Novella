@@ -13,6 +13,7 @@ module Types
     field :start_count, mutation: Mutations::StartCount, access: :staff
     field :save_count_entries, mutation: Mutations::SaveCountEntries, access: :staff
     field :submit_count, mutation: Mutations::SubmitCount, access: :staff
+    field :discard_count, mutation: Mutations::DiscardCount, access: :staff
 
     field :log_batch, mutation: Mutations::LogBatch, access: :staff
     field :create_recipe, mutation: Mutations::CreateRecipe, access: :manager
