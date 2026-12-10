@@ -81,7 +81,7 @@ export default function CountFlowPage() {
   if (!count) return <EmptyState>That count doesn't exist.</EmptyState>
   if (count.status === 'SUBMITTED') {
     return (
-      <div className="flex flex-col items-start gap-4 p-4">
+      <div className="flex flex-col items-start gap-4 p-4 pt-[calc(1rem+env(safe-area-inset-top))]">
         <EmptyState>This count was already submitted.</EmptyState>
         <ButtonLink to="/inventory">Back to inventory</ButtonLink>
       </div>
@@ -218,7 +218,7 @@ function CountHeader({
 }) {
   const backClass = 'grid size-12 place-items-center rounded-full hover:bg-surface-2'
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-bg">
+    <header className="sticky top-0 z-20 border-b border-line bg-bg pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex h-16 max-w-2xl items-center gap-2 px-2">
         {back.to ? (
           <Link to={back.to} className={backClass} aria-label={back.label}>
@@ -566,7 +566,7 @@ function Review({
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col gap-6 px-4 py-6">
+    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col gap-6 px-4 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-6">
       <div>
         <Eyebrow className="mb-2">Count · {count.label} · review</Eyebrow>
         <h1 className="type-display text-[44px]">Check &amp; submit</h1>

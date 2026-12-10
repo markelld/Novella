@@ -56,7 +56,8 @@ export function AppShell() {
 
 function PhoneHeader() {
   return (
-    <header className="no-print flex h-[68px] items-center justify-between border-b border-line px-4 nav:hidden">
+    // The page runs under the status bar (viewport-fit=cover), so the top bars pad down past it.
+    <header className="no-print flex h-[calc(68px+env(safe-area-inset-top))] items-center justify-between border-b border-line px-4 pt-[env(safe-area-inset-top)] nav:hidden">
       <Link to="/" aria-label="Bar Novela, The Book">
         <Logo />
       </Link>
@@ -77,7 +78,7 @@ function TopNav() {
   const location = useLocation()
 
   return (
-    <header className="no-print hidden border-b border-line nav:block">
+    <header className="no-print hidden border-b border-line pt-[env(safe-area-inset-top)] nav:block">
       <div className="mx-auto flex h-[84px] max-w-[1200px] items-center gap-10 px-10">
         <Link to="/" aria-label="Bar Novela, The Book">
           <Logo />
