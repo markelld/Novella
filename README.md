@@ -208,5 +208,5 @@ Each cocktail can have one reference photo, shown on its recipe page so everyone
 - Starting a count for a location that already has one open resumes it, whoever started it.
 - Entries save as you go, with retries if the connection drops. Submit stays blocked until every save has landed.
 - A count opens on a list of its items, filtered by division (category) and To count / Counted, with search. Tap any item to count it; **Save & next** moves to the next uncounted item in the same division.
-- An open count can be deleted (**Delete this count**, under the list) by whoever started it or a head bartender and up. Nothing it entered reaches stock. Submitted counts can't be deleted, since they've already changed stock.
+- An open count can be deleted (**Delete this count**, under it on the Count screen, or under the count's item list) by whoever started it or a head bartender and up. Nothing it entered reaches stock. Submitted counts can't be deleted, since they've already changed stock.
 - Submitting writes each counted quantity to on hand in one transaction. Uncounted items keep their current number.

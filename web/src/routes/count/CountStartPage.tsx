@@ -2,9 +2,10 @@ import { useMutation, useQuery } from '@apollo/client/react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Icon } from '../../components/Icon'
-import { Badge, Card, FormError, Loading, PageTitle } from '../../components/ui'
+import { Badge, Button, Card, FormError, Loading, PageTitle } from '../../components/ui'
 import { graphql } from '../../gql'
 import { cn } from '../../lib/cn'
+import { useDiscardCount } from './useDiscardCount'
 
 const CountStartDocument = graphql(`
   query CountStart {
@@ -43,6 +44,13 @@ export default function CountStartPage() {
   const { data, loading } = useQuery(CountStartDocument, { fetchPolicy: 'cache-and-network' })
   const [startCount, { loading: starting }] = useMutation(StartCountMutation)
   const [error, setError] = useState<string | null>(null)
+  const { canDiscard, discardCount, discarding } = useDiscardCount()
+
+  const discard = async (count: { id: string; label: string; countedCount: number; user: { id: string; name: string } }) => {
+    setError(null)
+    const result = await discardCount({ ...count, counted: count.countedCount })
+    if (result) setError(result)
+  }
 
   const start = async (location: string | null) => {
     setError(null)
@@ -94,6 +102,11 @@ export default function CountStartPage() {
                   </span>
                   {open ? <Badge>Resume</Badge> : <Icon name="arrowRight" className="shrink-0 text-muted" />}
                 </button>
+                {open && canDiscard(open) && (
+                  <Button variant="ghost" size="sm" onClick={() => discard(open)} disabled={discarding} className="mt-1 text-warn">
+                    <Icon name="x" size={18} /> Delete this count
+                  </Button>
+                )}
               </li>
             )
           })}

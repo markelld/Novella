@@ -5,10 +5,10 @@ import { Icon } from '../../components/Icon'
 import { Badge, Button, ButtonLink, Chip, ChipRow, EmptyState, Eyebrow, FormError, Loading, PhotoPlaceholder, Segmented } from '../../components/ui'
 import { graphql } from '../../gql'
 import type { CountQuery, InventoryCategory } from '../../gql/graphql'
-import { useMe } from '../../lib/auth'
 import { cn } from '../../lib/cn'
 import { CATEGORIES, CATEGORY_LABEL, formatCount, UNIT_LABEL } from '../inventory/shared'
 import { categoryProgress, nextUncounted, type Show, visibleEntries } from './countList'
+import { useDiscardCount } from './useDiscardCount'
 
 const CountDocument = graphql(`
   query Count($id: ID!) {
@@ -44,17 +44,6 @@ const SaveEntriesMutation = graphql(`
         id
         quantity
       }
-      errors {
-        message
-      }
-    }
-  }
-`)
-
-const DiscardCountMutation = graphql(`
-  mutation DiscardCount($countId: ID!) {
-    discardCount(countId: $countId) {
-      countId
       errors {
         message
       }
@@ -518,31 +507,23 @@ function QuickButton({ label, aria, onClick }: { label: string; aria?: string; o
 
 /** Whoever started the count, or a head bartender and up, can throw it away. */
 function DiscardCount({ count }: { count: Count }) {
-  const { me, isManager } = useMe()
   const navigate = useNavigate()
-  const [discard, { loading }] = useMutation(DiscardCountMutation, { refetchQueries: ['CountStart', 'Inventory'] })
+  const { canDiscard, discardCount, discarding } = useDiscardCount()
   const [error, setError] = useState<string | null>(null)
-  if (!me || (me.id !== count.user.id && !isManager)) return null
+  if (!canDiscard(count)) return null
 
-  const counted = count.entries.filter((e) => e.quantity != null).length
   const onClick = async () => {
-    const lost = counted ? ` The ${counted} ${counted === 1 ? 'number' : 'numbers'} entered so far will be lost.` : ''
-    if (!window.confirm(`Delete this ${count.label.toLowerCase()} started by ${count.user.name}?${lost} Stock isn't changed.`)) return
     setError(null)
-    try {
-      const result = (await discard({ variables: { countId: count.id } })).data?.discardCount
-      if (result?.countId) navigate('/count', { replace: true })
-      else setError(result?.errors[0]?.message ?? "Couldn't delete the count.")
-    } catch {
-      setError("Couldn't reach the server. Check the connection and try again.")
-    }
+    const result = await discardCount({ ...count, counted: count.entries.filter((e) => e.quantity != null).length })
+    if (result === '') navigate('/count', { replace: true })
+    else if (result) setError(result)
   }
 
   return (
     <div className="mt-4 flex flex-col items-start gap-2">
       <FormError>{error}</FormError>
-      <Button variant="ghost" size="sm" onClick={onClick} disabled={loading} className="text-warn">
-        <Icon name="x" size={18} /> {loading ? 'Deleting…' : 'Delete this count'}
+      <Button variant="ghost" size="sm" onClick={onClick} disabled={discarding} className="text-warn">
+        <Icon name="x" size={18} /> {discarding ? 'Deleting…' : 'Delete this count'}
       </Button>
     </div>
   )

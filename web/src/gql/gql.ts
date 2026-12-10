@@ -27,10 +27,10 @@ type Documents = {
     "\n  mutation UpdateUser($id: ID!, $input: UpdateUserInput!) {\n    updateUser(id: $id, input: $input) {\n      user {\n        id\n        role\n        active\n      }\n      errors {\n        field\n        message\n      }\n    }\n  }\n": typeof types.UpdateUserDocument,
     "\n  query Count($id: ID!) {\n    count(id: $id) {\n      id\n      label\n      status\n      user {\n        id\n        name\n      }\n      entries {\n        id\n        previous\n        quantity\n        item {\n          id\n          name\n          category\n          location\n          unit\n          par\n        }\n      }\n    }\n  }\n": typeof types.CountDocument,
     "\n  mutation SaveCountEntries($countId: ID!, $entries: [CountEntryInput!]!) {\n    saveCountEntries(countId: $countId, entries: $entries) {\n      entries {\n        id\n        quantity\n      }\n      errors {\n        message\n      }\n    }\n  }\n": typeof types.SaveCountEntriesDocument,
-    "\n  mutation DiscardCount($countId: ID!) {\n    discardCount(countId: $countId) {\n      countId\n      errors {\n        message\n      }\n    }\n  }\n": typeof types.DiscardCountDocument,
     "\n  mutation SubmitCount($countId: ID!) {\n    submitCount(countId: $countId) {\n      count {\n        id\n        status\n      }\n      errors {\n        message\n      }\n    }\n  }\n": typeof types.SubmitCountDocument,
     "\n  query CountStart {\n    countLocations\n    counts(status: OPEN) {\n      id\n      location\n      label\n      countedCount\n      totalCount\n      createdAt\n      user {\n        id\n        name\n      }\n    }\n  }\n": typeof types.CountStartDocument,
     "\n  mutation StartCount($location: String) {\n    startCount(location: $location) {\n      resumed\n      count {\n        id\n      }\n      errors {\n        message\n      }\n    }\n  }\n": typeof types.StartCountDocument,
+    "\n  mutation DiscardCount($countId: ID!) {\n    discardCount(countId: $countId) {\n      countId\n      errors {\n        message\n      }\n    }\n  }\n": typeof types.DiscardCountDocument,
     "\n  query Inventory($category: InventoryCategory, $search: String) {\n    inventoryItems(category: $category, search: $search) {\n      ...InventoryItemFields\n    }\n    inventorySummary {\n      belowParCount\n      openCountsCount\n      lastCount {\n        id\n        submittedAt\n        user {\n          id\n          name\n        }\n      }\n    }\n  }\n\n  fragment InventoryItemFields on InventoryItem {\n    id\n    name\n    category\n    unit\n    par\n    onHand\n    location\n    vendor\n    belowPar\n    recipe {\n      id\n      name\n    }\n  }\n": typeof types.InventoryDocument,
     "\n  query LinkableRecipes {\n    batches: recipes(kind: BATCH) {\n      id\n      name\n    }\n    preps: recipes(kind: PREP) {\n      id\n      name\n    }\n  }\n": typeof types.LinkableRecipesDocument,
     "\n  mutation CreateInventoryItem($input: InventoryItemInput!) {\n    createInventoryItem(input: $input) {\n      inventoryItem {\n        ...InventoryItemFields\n      }\n      errors {\n        field\n        message\n      }\n    }\n  }\n": typeof types.CreateInventoryItemDocument,
@@ -61,10 +61,10 @@ const documents: Documents = {
     "\n  mutation UpdateUser($id: ID!, $input: UpdateUserInput!) {\n    updateUser(id: $id, input: $input) {\n      user {\n        id\n        role\n        active\n      }\n      errors {\n        field\n        message\n      }\n    }\n  }\n": types.UpdateUserDocument,
     "\n  query Count($id: ID!) {\n    count(id: $id) {\n      id\n      label\n      status\n      user {\n        id\n        name\n      }\n      entries {\n        id\n        previous\n        quantity\n        item {\n          id\n          name\n          category\n          location\n          unit\n          par\n        }\n      }\n    }\n  }\n": types.CountDocument,
     "\n  mutation SaveCountEntries($countId: ID!, $entries: [CountEntryInput!]!) {\n    saveCountEntries(countId: $countId, entries: $entries) {\n      entries {\n        id\n        quantity\n      }\n      errors {\n        message\n      }\n    }\n  }\n": types.SaveCountEntriesDocument,
-    "\n  mutation DiscardCount($countId: ID!) {\n    discardCount(countId: $countId) {\n      countId\n      errors {\n        message\n      }\n    }\n  }\n": types.DiscardCountDocument,
     "\n  mutation SubmitCount($countId: ID!) {\n    submitCount(countId: $countId) {\n      count {\n        id\n        status\n      }\n      errors {\n        message\n      }\n    }\n  }\n": types.SubmitCountDocument,
     "\n  query CountStart {\n    countLocations\n    counts(status: OPEN) {\n      id\n      location\n      label\n      countedCount\n      totalCount\n      createdAt\n      user {\n        id\n        name\n      }\n    }\n  }\n": types.CountStartDocument,
     "\n  mutation StartCount($location: String) {\n    startCount(location: $location) {\n      resumed\n      count {\n        id\n      }\n      errors {\n        message\n      }\n    }\n  }\n": types.StartCountDocument,
+    "\n  mutation DiscardCount($countId: ID!) {\n    discardCount(countId: $countId) {\n      countId\n      errors {\n        message\n      }\n    }\n  }\n": types.DiscardCountDocument,
     "\n  query Inventory($category: InventoryCategory, $search: String) {\n    inventoryItems(category: $category, search: $search) {\n      ...InventoryItemFields\n    }\n    inventorySummary {\n      belowParCount\n      openCountsCount\n      lastCount {\n        id\n        submittedAt\n        user {\n          id\n          name\n        }\n      }\n    }\n  }\n\n  fragment InventoryItemFields on InventoryItem {\n    id\n    name\n    category\n    unit\n    par\n    onHand\n    location\n    vendor\n    belowPar\n    recipe {\n      id\n      name\n    }\n  }\n": types.InventoryDocument,
     "\n  query LinkableRecipes {\n    batches: recipes(kind: BATCH) {\n      id\n      name\n    }\n    preps: recipes(kind: PREP) {\n      id\n      name\n    }\n  }\n": types.LinkableRecipesDocument,
     "\n  mutation CreateInventoryItem($input: InventoryItemInput!) {\n    createInventoryItem(input: $input) {\n      inventoryItem {\n        ...InventoryItemFields\n      }\n      errors {\n        field\n        message\n      }\n    }\n  }\n": types.CreateInventoryItemDocument,
@@ -151,10 +151,6 @@ export function graphql(source: "\n  mutation SaveCountEntries($countId: ID!, $e
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n  mutation DiscardCount($countId: ID!) {\n    discardCount(countId: $countId) {\n      countId\n      errors {\n        message\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation DiscardCount($countId: ID!) {\n    discardCount(countId: $countId) {\n      countId\n      errors {\n        message\n      }\n    }\n  }\n"];
-/**
- * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
- */
 export function graphql(source: "\n  mutation SubmitCount($countId: ID!) {\n    submitCount(countId: $countId) {\n      count {\n        id\n        status\n      }\n      errors {\n        message\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation SubmitCount($countId: ID!) {\n    submitCount(countId: $countId) {\n      count {\n        id\n        status\n      }\n      errors {\n        message\n      }\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
@@ -164,6 +160,10 @@ export function graphql(source: "\n  query CountStart {\n    countLocations\n   
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  mutation StartCount($location: String) {\n    startCount(location: $location) {\n      resumed\n      count {\n        id\n      }\n      errors {\n        message\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation StartCount($location: String) {\n    startCount(location: $location) {\n      resumed\n      count {\n        id\n      }\n      errors {\n        message\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation DiscardCount($countId: ID!) {\n    discardCount(countId: $countId) {\n      countId\n      errors {\n        message\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation DiscardCount($countId: ID!) {\n    discardCount(countId: $countId) {\n      countId\n      errors {\n        message\n      }\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
